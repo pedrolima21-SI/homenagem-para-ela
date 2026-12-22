@@ -81,6 +81,9 @@
     const FLOAT_DISTANCE_PX = 5;
     const TOUCH_HOLD_MS = 1400;
     const HOVER_FADE_MS = 600;
+    const TEXT_TONE_GAMMA = 0.90;
+    const TEXT_TONE_GAIN = 1.20;
+    const GRAY_PHOTO_OPACITY = 0.38;
     const MAX_ZOOM = 3.5;
     const DOUBLE_TAP_MS = 360;
     const DOUBLE_TAP_DISTANCE = 42;
@@ -254,7 +257,7 @@
         ctx.translate(W / 2 + panX, H / 2 + panY);
         ctx.scale(zoom, zoom);
         ctx.translate(-W / 2, -H / 2);
-        ctx.globalAlpha = 0.34;
+        ctx.globalAlpha = GRAY_PHOTO_OPACITY;
         ctx.drawImage(grayPhoto, 0, 0);
         ctx.globalAlpha = colorReveal;
         ctx.drawImage(colorPhoto, 0, 0);
@@ -267,7 +270,7 @@
           const dx = wd.x + wd.width / 2 - pointerX;
           const dy = wd.y - pointerY;
           const near = hoverAmount * Math.exp(-(dx * dx + dy * dy) / (HOVER * HOVER));
-          const grey = Math.round(255 * Math.min(1, Math.pow(wd.lum, 0.75) * 1.25));
+          const grey = Math.round(255 * Math.min(1, Math.pow(wd.lum, TEXT_TONE_GAMMA) * TEXT_TONE_GAIN));
           const colorAmount = Math.max(near, colorReveal);
           const r = Math.round(grey + (wd.r - grey) * colorAmount);
           const g = Math.round(grey + (wd.g - grey) * colorAmount);
