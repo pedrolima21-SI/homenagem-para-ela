@@ -1,6 +1,6 @@
 # Uma carta de amor em retrato
 
-Projeto inspirado no starter **Love Letter Portrait**, de Arpita Gupta (`@arpita_techai`). A página transforma a luminosidade de uma foto em linhas de declarações de amor. As frases incluem variações em português e equivalentes em outros idiomas. Ao passar o cursor ou tocar na imagem, as palavras revelam as cores originais.
+Adaptação vertical 9:16 inspirada no starter **Love Letter Portrait**, de Arpita Gupta (`@arpita_techai`). A foto é enquadrada de perto e transformada em milhares de pequenas declarações de amor, com variações em português e equivalentes em outros idiomas. A parede clara ligada à borda superior é escurecida para destacar o rosto. Ao passar o cursor ou tocar na imagem, as palavras revelam a cor original. O PNG salvo tem 1080 × 1920 pixels.
 
 ## Abrir o projeto
 
@@ -19,7 +19,7 @@ Depois acesse `http://localhost:8000`. Também funciona com a extensão **Live S
 ## Personalizar
 
 - A foto inicial está em `assets/foto-pessoa-amada.png`. Substitua esse arquivo por outra imagem PNG com o mesmo nome ou escolha a foto pelo botão.
-- O texto, tamanho das palavras e área de cor estão no início do bloco `<script>` em `index.html`, nas constantes `WORDS`, `FONT_PX`, `LINE` e `HOVER`.
+- O texto, densidade das palavras e área de cor estão no início do bloco `<script>` em `index.html`, nas constantes `WORDS`, `FONT_PX`, `LINE` e `HOVER`.
 - O processamento acontece no navegador. A imagem não é enviada a um servidor.
 
 ## Referência e crédito
@@ -33,3 +33,4 @@ Esta é uma adaptação pessoal para a foto enviada nesta conversa. Antes de pub
 ## Publicar no GitHub Pages
 
 Coloque `index.html`, `README.md` e a pasta `assets` na raiz de um repositório GitHub. Nas configurações do repositório, abra **Pages**, escolha **Deploy from a branch**, selecione a branch principal e a pasta `/ (root)`, e salve. O GitHub mostrará o endereço público do site nessa mesma tela. Como a foto acompanha o site, qualquer pessoa que tenha acesso ao endereço poderá vê-la.
+
