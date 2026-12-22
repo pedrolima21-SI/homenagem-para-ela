@@ -20,7 +20,7 @@ Depois acesse `http://localhost:8000`. Também funciona com a extensão **Live S
 
 - A foto inicial está em `assets/foto-pessoa-amada.jpg` (JPEG com qualidade 90). Para usar outra imagem, substitua esse arquivo mantendo o mesmo nome.
 - O texto, densidade das palavras e área de cor estão no início do bloco `<script>` em `index.html`, nas constantes `WORDS`, `FONT_PX`, `LINE` e `HOVER`.
-- O processamento acontece no navegador. A imagem não é enviada a um servidor.
+- A foto é servida como arquivo estático junto ao site; o processamento do retrato acontece no navegador.
 
 ## Referência e crédito
 
