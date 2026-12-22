@@ -37,7 +37,7 @@
   <div id="app">
     <header>
       <h1>Uma carta de amor em retrato</h1>
-      <p>Milhares de declarações formam o rosto. Toque ou passe o cursor para revelar a cor da foto.</p>
+      <p>Toque para revelar a cor. Aproxime com dois dedos no celular ou use a roda do mouse; arraste para explorar.</p>
     </header>
     <nav id="controls" aria-label="Controles do retrato">
       <button class="button" id="fullscreen" type="button">⛶ Tela cheia</button>
@@ -74,6 +74,9 @@
     const FLOAT_DISTANCE_PX = 5;
     const TOUCH_HOLD_MS = 1400;
     const HOVER_FADE_MS = 600;
+    const MAX_ZOOM = 3.5;
+    const DOUBLE_TAP_MS = 360;
+    const DOUBLE_TAP_DISTANCE = 42;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cv = document.getElementById('stage');
     const ctx = cv.getContext('2d');
@@ -88,6 +91,9 @@
     let words = [], pixels = null, background = null;
     let mouse = { x: -999, y: -999 }, resetTimer = 0;
     let hoverStrength = 0, hoverFadeFrom = 0, hoverFadeStart = null, activePointerType = 'mouse';
+    let userZoom = 1, panX = 0, panY = 0, baseZoom = 1;
+    const activePointers = new Map();
+    let pinchStart = null, dragStart = null, lastTap = null;
     let introStart = 0, lastFrame = 0;
     cv.width = W; cv.height = H;
 
@@ -220,7 +226,9 @@
         ctx.save();
         const introProgress = reduceMotion ? 1 : Math.min(1, Math.max(0, (t - introStart) / INTRO_DURATION_MS));
         const easeOut = 1 - Math.pow(1 - introProgress, 3);
-        const zoom = reduceMotion ? 1 : 2.05 - 1.045 * easeOut + 0.004 * Math.sin(t / ZOOM_SWAY_PERIOD_MS);
+        baseZoom = reduceMotion ? 1 : 2.05 - 1.045 * easeOut + 0.004 * Math.sin(t / ZOOM_SWAY_PERIOD_MS);
+        const zoom = Math.min(MAX_ZOOM, baseZoom * userZoom);
+        clampPan(zoom);
         const revealProgress = reduceMotion ? 1 : Math.max(0, Math.min(1, (t - introStart - REVEAL_START_MS) / REVEAL_DURATION_MS));
         const colorReveal = reduceMotion
           ? REVEAL_MAX_OPACITY
@@ -236,7 +244,7 @@
             hoverAmount = 0;
           }
         }
-        ctx.translate(W / 2, H / 2);
+        ctx.translate(W / 2 + panX, H / 2 + panY);
         ctx.scale(zoom, zoom);
         ctx.translate(-W / 2, -H / 2);
         ctx.globalAlpha = 0.34;
@@ -245,8 +253,8 @@
         ctx.drawImage(colorPhoto, 0, 0);
         ctx.globalAlpha = 1;
         ctx.font = `600 ${FONT_PX}px Georgia, serif`;
-        const pointerX = W / 2 + (mouse.x - W / 2) / zoom;
-        const pointerY = H / 2 + (mouse.y - H / 2) / zoom;
+        const pointerX = W / 2 + (mouse.x - W / 2 - panX) / zoom;
+        const pointerY = H / 2 + (mouse.y - H / 2 - panY) / zoom;
         for (const wd of words) {
           if (wd.alpha < 0.04) continue;
           const dx = wd.x + wd.width / 2 - pointerX;
@@ -280,10 +288,16 @@
       }
     }
 
-    function setPointer(e) {
+    function pointFromEvent(e) {
       const rect = cv.getBoundingClientRect();
-      mouse.x = (e.clientX - rect.left) * (W / rect.width);
-      mouse.y = (e.clientY - rect.top) * (H / rect.height);
+      return {
+        x: (e.clientX - rect.left) * (W / rect.width),
+        y: (e.clientY - rect.top) * (H / rect.height)
+      };
+    }
+    function setPointer(e, point = pointFromEvent(e)) {
+      mouse.x = point.x;
+      mouse.y = point.y;
       activePointerType = e.pointerType || 'mouse';
       hoverStrength = 1;
       hoverFadeStart = null;
@@ -296,6 +310,87 @@
         }, TOUCH_HOLD_MS);
       }
     }
+    function clampPan(zoom = Math.min(MAX_ZOOM, baseZoom * userZoom)) {
+      const maxX = Math.max(0, W * (zoom - 1) / 2);
+      const maxY = Math.max(0, H * (zoom - 1) / 2);
+      panX = Math.max(-maxX, Math.min(maxX, panX));
+      panY = Math.max(-maxY, Math.min(maxY, panY));
+      if (userZoom <= 1.001 && baseZoom <= 1.01) panX = panY = 0;
+    }
+    function zoomAt(point, nextZoom) {
+      const oldScale = Math.min(MAX_ZOOM, baseZoom * userZoom);
+      const worldX = W / 2 + (point.x - W / 2 - panX) / oldScale;
+      const worldY = H / 2 + (point.y - H / 2 - panY) / oldScale;
+      userZoom = Math.max(1, Math.min(MAX_ZOOM, nextZoom));
+      const newScale = Math.min(MAX_ZOOM, baseZoom * userZoom);
+      panX = point.x - W / 2 - (worldX - W / 2) * newScale;
+      panY = point.y - H / 2 - (worldY - H / 2) * newScale;
+      if (userZoom <= 1.001) panX = panY = 0;
+      clampPan(newScale);
+    }
+    function distance(a, b) {
+      return Math.hypot(b.x - a.x, b.y - a.y);
+    }
+    function midpoint(a, b) {
+      return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+    }
+    function onPointerDown(e) {
+      const point = pointFromEvent(e);
+      activePointers.set(e.pointerId, point);
+      if (activePointers.size >= 2) {
+        const points = [...activePointers.values()].slice(0, 2);
+        pinchStart = { distance: Math.max(1, distance(points[0], points[1])), zoom: userZoom };
+        dragStart = null;
+        if (resetTimer) clearTimeout(resetTimer);
+        resetTimer = 0;
+        hoverStrength = 0;
+        hoverFadeStart = null;
+        mouse = midpoint(points[0], points[1]);
+        e.preventDefault();
+        return;
+      }
+      if (e.pointerType === 'touch') {
+        const now = performance.now();
+        if (lastTap && now - lastTap.time <= DOUBLE_TAP_MS && distance(lastTap.point, point) <= DOUBLE_TAP_DISTANCE) {
+          zoomAt(point, userZoom > 1.05 ? 1 : 2);
+          lastTap = null;
+          setPointer(e, point);
+          e.preventDefault();
+          return;
+        }
+        lastTap = { time: now, point };
+      }
+      setPointer(e, point);
+      dragStart = userZoom > 1.001 ? { point, panX, panY } : null;
+    }
+    function onPointerMove(e) {
+      const point = pointFromEvent(e);
+      if (activePointers.has(e.pointerId)) activePointers.set(e.pointerId, point);
+      if (activePointers.size >= 2) {
+        const points = [...activePointers.values()].slice(0, 2);
+        if (!pinchStart) pinchStart = { distance: Math.max(1, distance(points[0], points[1])), zoom: userZoom };
+        const ratio = distance(points[0], points[1]) / pinchStart.distance;
+        zoomAt(midpoint(points[0], points[1]), pinchStart.zoom * ratio);
+        e.preventDefault();
+        return;
+      }
+      if (activePointers.has(e.pointerId) && dragStart && userZoom > 1.001) {
+        panX = dragStart.panX + point.x - dragStart.point.x;
+        panY = dragStart.panY + point.y - dragStart.point.y;
+        clampPan();
+      }
+      setPointer(e, point);
+    }
+    function onPointerUp(e) {
+      activePointers.delete(e.pointerId);
+      if (activePointers.size < 2) pinchStart = null;
+      if (activePointers.size === 1 && userZoom > 1.001) {
+        const [id, point] = activePointers.entries().next().value;
+        dragStart = { pointerId: id, point, panX, panY };
+      } else {
+        dragStart = null;
+      }
+    }
     function beginHoverFade() {
       if (resetTimer) clearTimeout(resetTimer);
       resetTimer = 0;
@@ -303,10 +398,22 @@
       hoverFadeFrom = hoverStrength;
       hoverFadeStart = performance.now();
     }
-    cv.addEventListener('pointermove', setPointer);
-    cv.addEventListener('pointerdown', setPointer);
+    cv.addEventListener('pointermove', onPointerMove);
+    cv.addEventListener('pointerdown', onPointerDown);
+    cv.addEventListener('pointerup', onPointerUp);
+    cv.addEventListener('pointercancel', onPointerUp);
+    cv.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const point = pointFromEvent(e);
+      setPointer(e, point);
+      zoomAt(point, userZoom * Math.exp(-e.deltaY * 0.001));
+    }, { passive: false });
+    cv.addEventListener('dblclick', (e) => {
+      const point = pointFromEvent(e);
+      zoomAt(point, userZoom > 1.05 ? 1 : 2);
+    });
     cv.addEventListener('pointerleave', () => {
-      if (activePointerType === 'touch') return;
+      if (activePointerType === 'touch' || activePointers.size) return;
       if (resetTimer) clearTimeout(resetTimer);
       resetTimer = 0;
       beginHoverFade();
