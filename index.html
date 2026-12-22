@@ -208,7 +208,7 @@
 
     const portrait = new Image();
     portrait.onload = () => layout(portrait);
-    portrait.onerror = () => { statusEl.style.display = 'block'; statusEl.textContent = 'Use “Trocar foto” para escolher uma imagem.'; };
+    portrait.onerror = () => { statusEl.style.display = 'block'; statusEl.textContent = 'Não foi possível carregar a foto do retrato.'; };
     portrait.src = 'assets/foto-pessoa-amada.png';
     requestAnimationFrame(draw);
   </script>
