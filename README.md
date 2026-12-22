@@ -1,6 +1,6 @@
 # Uma carta de amor em retrato
 
-Adaptação vertical 9:16 inspirada no starter **Love Letter Portrait**, de Arpita Gupta (`@arpita_techai`). Um recorte de 760 px da foto, centrado em x=750, é transformado em milhares de pequenas declarações de amor, com variações em português e equivalentes em outros idiomas. A parede clara conectada ao topo ou às laterais é removida do retrato formado por palavras; uma versão em cinza aparece suavemente atrás do texto. Após 9 segundos, a cor surge durante 5 segundos. O retrato começa aproximado e se afasta para revelar o enquadramento; toque ou cursor também revelam a cor. Há modo imersivo para ampliar o retrato.
+Adaptação vertical 9:16 inspirada no starter **Love Letter Portrait**, de Arpita Gupta (`@arpita_techai`). Um recorte de 760 px da foto, centrado em x=750, é transformado em milhares de pequenas declarações de amor, com variações em português e equivalentes em outros idiomas. A parede clara conectada ao topo ou às laterais é removida do retrato formado por palavras; uma transição de cobertura 3×3 suaviza as bordas do cabelo e dos ombros sem modificar a foto original. Uma versão em cinza aparece suavemente atrás do texto. Após 9 segundos, a cor surge durante 5 segundos. O retrato começa aproximado e se afasta para revelar o enquadramento; toque ou cursor também revelam a cor. Há modo imersivo para ampliar o retrato.
 
 ## Abrir o projeto
 
