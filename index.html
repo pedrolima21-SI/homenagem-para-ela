@@ -2,116 +2,170 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#130b13">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08090d">
   <title>Uma carta de amor em retrato</title>
   <style>
     :root { color-scheme: dark; font-family: Georgia, 'Times New Roman', serif; }
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 50% 0%, #35202d 0, #130b13 55%, #09070a 100%); color: #fff0f5; }
-    header { text-align: center; padding: 30px 18px 14px; }
-    h1 { margin: 0; font-size: clamp(1.5rem, 4vw, 2.5rem); font-weight: 500; letter-spacing: .02em; }
-    header p { margin: 9px auto 0; max-width: 620px; color: #d7bdca; font: 14px/1.55 system-ui, sans-serif; }
-    #controls { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; padding: 13px 16px 18px; font-family: system-ui, sans-serif; }
-    .button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; padding: 9px 15px; border: 1px solid #a85b7b; border-radius: 9px; background: #351928; color: #ffe5f0; font: 600 13px system-ui, sans-serif; cursor: pointer; }
-    .button:hover { background: #51223a; }
-    .button:focus-visible, input:focus-visible { outline: 2px solid #ffd1e2; outline-offset: 3px; }
-    #file { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-    #status { min-width: 160px; color: #d7bdca; font: 12px system-ui, sans-serif; }
-    main { display: grid; place-items: start center; padding: 0 12px 26px; }
-    #stage { display: block; max-width: 100%; height: auto; border-radius: 3px; box-shadow: 0 14px 55px #0008; cursor: crosshair; touch-action: none; }
-    #hint { position: fixed; inset: 50% 12px auto; transform: translateY(-50%); text-align: center; color: #ecdce5; font: 15px system-ui, sans-serif; pointer-events: none; }
-    footer { padding: 0 16px 20px; text-align: center; color: #9c8793; font: 11px/1.5 system-ui, sans-serif; }
-    @media (max-width: 560px) { header { padding-top: 22px; } #status { width: 100%; text-align: center; } }
+    html, body { margin: 0; min-height: 100%; background: #08090d; color: #fff2f6; }
+    body { min-height: 100svh; display: flex; justify-content: center; }
+    #app { width: 100%; min-height: 100svh; display: grid; grid-template-rows: auto auto 1fr auto; justify-items: center; }
+    header { width: 100%; padding: max(10px, env(safe-area-inset-top)) 12px 7px; text-align: center; }
+    h1 { margin: 0; font-size: clamp(16px, 4.5vw, 21px); font-weight: 500; letter-spacing: .02em; }
+    header p { margin: 5px auto 0; max-width: 460px; color: #b9aeb7; font: 11px/1.35 system-ui, sans-serif; }
+    #controls { display: flex; justify-content: center; gap: 8px; padding: 4px 10px 8px; font-family: system-ui, sans-serif; }
+    .button { min-height: 34px; padding: 7px 12px; border: 1px solid #74445d; border-radius: 8px; background: #20151e; color: #ffe7f0; font: 600 11px system-ui, sans-serif; cursor: pointer; }
+    .button:active { background: #3b2030; }
+    .button:focus-visible, input:focus-visible { outline: 2px solid #ffd0e3; outline-offset: 2px; }
+    #file { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+    #poster { position: relative; align-self: center; width: min(100vw, calc((100svh - 144px) * 0.5625), 560px); aspect-ratio: 9 / 16; overflow: hidden; background: #030407; box-shadow: 0 10px 50px #0009; }
+    #stage { display: block; width: 100%; height: 100%; object-fit: cover; cursor: crosshair; touch-action: none; }
+    #topline { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; color: #ddd5dc; font: 8px/1.2 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .08em; text-shadow: 0 1px 5px #000; pointer-events: none; }
+    #caption { position: absolute; inset: auto 0 0; padding: 28px 12px 12px; background: linear-gradient(transparent, #050509e8 35%, #050509f2); text-align: center; pointer-events: none; }
+    #caption strong { display: block; color: #fff3f7; font-size: clamp(16px, 4.8vw, 24px); font-style: italic; font-weight: 500; text-shadow: 0 1px 8px #000; }
+    #caption span { display: block; margin-top: 5px; color: #d2c3cd; font: 9px/1.3 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+    footer { width: 100%; padding: 8px 12px max(10px, env(safe-area-inset-bottom)); text-align: center; color: #817681; font: 9px/1.35 system-ui, sans-serif; }
+    #hint { position: absolute; inset: 50% 10px auto; transform: translateY(-50%); text-align: center; color: #f1dce7; font: 12px system-ui, sans-serif; pointer-events: none; }
+    @media (max-height: 620px) { header p, footer { display: none; } #poster { width: min(100vw, calc((100svh - 58px) * 0.5625), 560px); } }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Uma carta de amor em retrato</h1>
-    <p>Milhares de jeitos de dizer “eu te amo” formam o retrato. Passe o cursor — ou toque na imagem — para revelar as cores.</p>
-  </header>
-  <nav id="controls" aria-label="Controles do retrato">
-    <label class="button" for="file">📷 Trocar foto</label>
-    <input id="file" type="file" accept="image/*">
-    <button class="button" id="save" type="button">♡ Salvar imagem PNG</button>
-    <span id="status" role="status">Carregando o retrato…</span>
-  </nav>
-  <main>
-    <canvas id="stage" aria-label="Retrato formado por declarações de amor"></canvas>
-  </main>
-  <div id="hint">Carregando a foto…</div>
-  <footer>A foto é processada localmente no navegador. Nada é enviado para a internet.</footer>
+  <div id="app">
+    <header>
+      <h1>Uma carta de amor em retrato</h1>
+      <p>Milhares de declarações formam o rosto. Toque ou passe o cursor para revelar a cor da foto.</p>
+    </header>
+    <nav id="controls" aria-label="Controles do retrato">
+      <label class="button" for="file">📷 Trocar foto</label>
+      <input id="file" type="file" accept="image/*">
+      <button class="button" id="save" type="button">♡ Salvar PNG</button>
+    </nav>
+    <main id="poster">
+      <canvas id="stage" aria-label="Retrato vertical formado por milhares de declarações de amor"></canvas>
+      <div id="topline"><span>EU TE AMO · EM TODAS AS PALAVRAS</span><span id="count">CARREGANDO</span></div>
+      <div id="hint">Carregando a foto…</div>
+      <div id="caption"><strong>…até as palavras virarem você</strong><span>uma carta escrita com amor</span></div>
+    </main>
+    <footer>A foto fica no projeto; as cores são reveladas aqui no navegador.</footer>
+  </div>
   <script>
-    // Retrato feito de declarações de amor em vários idiomas.
-    // Os arquivos permanecem no dispositivo: esta página não envia fotos a nenhum servidor.
+    // Adaptação visual do starter Love Letter Portrait: uma tela 9:16, texto denso,
+    // tratamento monocromático e pincel que revela a cor original sob o toque.
     const WORDS = [
-      'Eu te amo', 'Te amo', 'Amo você', 'Eu amo você', 'Amo-te', 'Te amo muito',
-      'I love you', 'Je t’aime', 'Ti amo', 'Ich liebe dich',
-      '愛してる', '사랑해', 'मैं तुमसे प्यार करता हूँ', 'আমি তোমাকে ভালোবাসি',
-      'Seni seviyorum', 'Я тебя люблю'
+      'Eu te amo', 'Te amo', 'Amo você', 'Eu amo você', 'Amo-te', 'Te amo muito', 'Eu te amo demais',
+      'I love you', 'Je t’aime', 'Te quiero', 'Ti amo', 'Ich liebe dich', 'Ik hou van jou',
+      'Jag älskar dig', 'Kocham cię', 'Te iubesc', 'Я тебя люблю', 'Σ’αγαπώ', 'Seni seviyorum',
+      'أحبك', 'אני אוהב אותך', 'मैं तुमसे प्यार करता हूँ', 'আমি তোমাকে ভালোবাসি', '我爱你',
+      '愛してる', '사랑해', 'ฉันรักคุณ', 'Anh yêu em', 'Aku cinta kamu', 'Mahal kita', 'Nakupenda'
     ];
-    const FONT_PX = 9;
-    const LINE = 11;
-    const HOVER = 76;
+    const W = 1080, H = 1920;
+    const FONT_PX = 6;
+    const LINE = 7;
+    const HOVER = 85;
     const cv = document.getElementById('stage');
     const ctx = cv.getContext('2d');
     const src = document.createElement('canvas');
     const sx = src.getContext('2d', { willReadFrequently: true });
-    const statusEl = document.getElementById('status');
-    let words = [], pixels = null, W = 0, H = 0;
-    let mouse = { x: -999, y: -999 };
+    const statusEl = document.getElementById('hint');
+    const countEl = document.getElementById('count');
+    let words = [], pixels = null, background = null;
+    let mouse = { x: -999, y: -999 }, resetTimer = 0;
     let currentImage = null;
+    cv.width = W; cv.height = H;
+
+    function findLightBackground(data, width, height) {
+      // Darken only bright, nearly neutral pixels connected to the top edge.
+      // This removes the plain wall in this portrait without flattening the face.
+      const total = width * height;
+      const mask = new Uint8Array(total);
+      const queue = new Int32Array(total);
+      let head = 0, tail = 0;
+      const isWall = (p) => {
+        const i = p * 4, r = data[i], g = data[i + 1], b = data[i + 2];
+        const hi = Math.max(r, g, b), lo = Math.min(r, g, b);
+        return hi > 205 && hi - lo < 48 && (r + g + b) / 3 > 190;
+      };
+      for (let x = 0; x < width; x++) {
+        const p = x;
+        if (!mask[p] && isWall(p)) { mask[p] = 1; queue[tail++] = p; }
+      }
+      while (head < tail) {
+        const p = queue[head++], x = p % width;
+        const up = p - width, down = p + width;
+        if (p >= width && !mask[up] && isWall(up)) { mask[up] = 1; queue[tail++] = up; }
+        if (p < total - width && !mask[down] && isWall(down)) { mask[down] = 1; queue[tail++] = down; }
+        if (x > 0 && !mask[p - 1] && isWall(p - 1)) { mask[p - 1] = 1; queue[tail++] = p - 1; }
+        if (x < width - 1 && !mask[p + 1] && isWall(p + 1)) { mask[p + 1] = 1; queue[tail++] = p + 1; }
+      }
+      return mask;
+    }
 
     function layout(img) {
       currentImage = img;
-      const maxWidth = Math.min(window.innerWidth - 24, 980);
-      const maxHeight = Math.min(window.innerHeight * 0.68, 900);
-      const scale = Math.min(maxWidth / img.naturalWidth, maxHeight / img.naturalHeight, 1.5);
-      W = Math.max(1, Math.round(img.naturalWidth * scale));
-      H = Math.max(1, Math.round(img.naturalHeight * scale));
-      cv.width = W; cv.height = H;
+      // Crop the wide source to a vertical frame around her face and hair.
+      const sourceAspect = img.naturalWidth / img.naturalHeight;
+      const targetAspect = W / H;
+      let cropW = img.naturalWidth, cropH = img.naturalHeight, cropX = 0, cropY = 0;
+      if (sourceAspect > targetAspect) {
+        cropW = img.naturalHeight * targetAspect;
+        cropX = (img.naturalWidth - cropW) / 2;
+      } else {
+        cropH = img.naturalWidth / targetAspect;
+        cropY = (img.naturalHeight - cropH) / 2;
+      }
       src.width = W; src.height = H;
-      sx.drawImage(img, 0, 0, W, H);
-      pixels = sx.getImageData(0, 0, W, H).data;
+      sx.drawImage(img, cropX, cropY, cropW, cropH, 0, 0, W, H);
+      const imageData = sx.getImageData(0, 0, W, H);
+      pixels = imageData.data;
+      background = findLightBackground(pixels, W, H);
       ctx.font = `600 ${FONT_PX}px Georgia, serif`;
       ctx.textBaseline = 'middle';
       words = [];
       for (let y = LINE / 2; y < H; y += LINE) {
-        let x = -Math.random() * 42;
+        let x = -Math.random() * 32;
         while (x < W) {
           const text = WORDS[Math.floor(Math.random() * WORDS.length)];
           const width = ctx.measureText(text).width;
           const cx = Math.min(W - 1, Math.max(0, Math.round(x + width / 2)));
           const cy = Math.min(H - 1, Math.max(0, Math.round(y)));
-          const i = (cy * W + cx) * 4;
-          const r = pixels[i], g = pixels[i + 1], b = pixels[i + 2];
-          words.push({ text, x, y, width, r, g, b,
-            lum: (0.299 * r + 0.587 * g + 0.114 * b) / 255,
-            seed: Math.random() * 10 });
-          x += width + 4;
+          const pixel = cy * W + cx, i = pixel * 4;
+          const isBackground = background[pixel] === 1;
+          const r = isBackground ? 6 : pixels[i];
+          const g = isBackground ? 7 : pixels[i + 1];
+          const b = isBackground ? 10 : pixels[i + 2];
+          const lum = isBackground ? 0.015 : (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+          words.push({ text, x, y, width, r, g, b, lum, seed: Math.random() * 10 });
+          x += width + 2;
         }
       }
-      document.getElementById('hint').style.display = 'none';
-      statusEl.textContent = 'Mova o cursor ou toque na foto';
+      countEl.textContent = `${words.length.toLocaleString('pt-BR')} PALAVRAS`;
+      statusEl.style.display = 'none';
     }
 
     function draw(t) {
-      if (W && H) {
-        ctx.fillStyle = '#09070a';
+      if (words.length) {
+        ctx.fillStyle = '#030407';
         ctx.fillRect(0, 0, W, H);
+        ctx.save();
+        const zoom = 1.006 + 0.006 * (0.5 + 0.5 * Math.sin(t / 6500));
+        ctx.translate(W / 2, H / 2);
+        ctx.scale(zoom, zoom);
+        ctx.translate(-W / 2, -H / 2);
         ctx.font = `600 ${FONT_PX}px Georgia, serif`;
         for (const wd of words) {
           const dx = wd.x + wd.width / 2 - mouse.x;
           const dy = wd.y - mouse.y;
           const near = Math.exp(-(dx * dx + dy * dy) / (HOVER * HOVER));
-          const grey = Math.round(255 * Math.pow(wd.lum, 1.2));
+          const grey = Math.round(255 * Math.max(0, Math.min(1, (wd.lum - 0.015) * 1.38)));
           const r = Math.round(grey + (wd.r - grey) * near);
           const g = Math.round(grey + (wd.g - grey) * near);
           const b = Math.round(grey + (wd.b - grey) * near);
-          const lift = near * 6 * Math.sin(t / 400 + wd.seed);
+          const lift = near * 5 * Math.sin(t / 400 + wd.seed);
           ctx.fillStyle = `rgb(${r},${g},${b})`;
           ctx.fillText(wd.text, wd.x, wd.y - lift);
         }
+        ctx.restore();
       }
       requestAnimationFrame(draw);
     }
@@ -120,21 +174,24 @@
       const rect = cv.getBoundingClientRect();
       mouse.x = (e.clientX - rect.left) * (W / rect.width);
       mouse.y = (e.clientY - rect.top) * (H / rect.height);
+      if (resetTimer) clearTimeout(resetTimer);
+      if (e.pointerType === 'touch') resetTimer = setTimeout(() => { mouse.x = mouse.y = -999; }, 1400);
     }
     cv.addEventListener('pointermove', setPointer);
-    cv.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
+    cv.addEventListener('pointerdown', setPointer);
+    cv.addEventListener('pointerleave', () => { if (resetTimer) clearTimeout(resetTimer); mouse.x = mouse.y = -999; });
     document.getElementById('file').addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const img = new Image();
       img.onload = () => { layout(img); URL.revokeObjectURL(img.src); };
-      img.onerror = () => { statusEl.textContent = 'Não consegui abrir essa imagem.'; };
+      img.onerror = () => { statusEl.style.display = 'block'; statusEl.textContent = 'Não consegui abrir essa foto.'; };
       img.src = URL.createObjectURL(file);
     });
     document.getElementById('save').addEventListener('click', () => {
-      if (!W || !H) return;
+      if (!words.length) return;
       const a = document.createElement('a');
-      a.download = 'uma-carta-de-amor-em-retrato.png';
+      a.download = 'uma-carta-de-amor-em-retrato-1080x1920.png';
       a.href = cv.toDataURL('image/png');
       a.click();
     });
@@ -142,12 +199,10 @@
 
     const portrait = new Image();
     portrait.onload = () => layout(portrait);
-    portrait.onerror = () => {
-      document.getElementById('hint').textContent = 'Não encontrei a foto. Use “Trocar foto” para escolher uma imagem.';
-      statusEl.textContent = 'Escolha uma foto para começar';
-    };
+    portrait.onerror = () => { statusEl.style.display = 'block'; statusEl.textContent = 'Use “Trocar foto” para escolher uma imagem.'; };
     portrait.src = 'assets/foto-pessoa-amada.png';
     requestAnimationFrame(draw);
   </script>
 </body>
 </html>
+
