@@ -112,6 +112,33 @@
       return mask;
     }
 
+    function softenMask(mask, width, height) {
+      // Use a 3×3 coverage estimate only along the silhouette edge. This fades
+      // isolated wall-colored pixels while keeping the curls and face intact.
+      const coverage = new Uint8Array(mask.length);
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+          const p = y * width + x;
+          const isWall = mask[p] === 1;
+          let touchesOther = false, foreground = 0, samples = 0;
+          for (let oy = -1; oy <= 1; oy++) {
+            const py = y + oy;
+            if (py < 0 || py >= height) continue;
+            for (let ox = -1; ox <= 1; ox++) {
+              const px = x + ox;
+              if (px < 0 || px >= width) continue;
+              const neighborIsWall = mask[py * width + px] === 1;
+              if (neighborIsWall !== isWall) touchesOther = true;
+              if (!neighborIsWall) foreground++;
+              samples++;
+            }
+          }
+          coverage[p] = touchesOther ? Math.round(255 * foreground / samples) : (isWall ? 0 : 255);
+        }
+      }
+      return coverage;
+    }
+
     function layout(img) {
       // Fixed 760 px crop centered at x=750, then fit it across the 9:16 canvas.
       const cropW = Math.min(760, img.naturalWidth);
@@ -128,19 +155,21 @@
       const imageData = sx.getImageData(0, 0, W, H);
       pixels = imageData.data;
       background = findLightBackground(pixels, W, H);
+      const edgeCoverage = softenMask(background, W, H);
       grayPhoto.width = colorPhoto.width = W;
       grayPhoto.height = colorPhoto.height = H;
       const grayData = grayCtx.createImageData(W, H);
       const colorData = colorCtx.createImageData(W, H);
       for (let p = 0; p < W * H; p++) {
         const i = p * 4;
-        if (background[p]) continue;
+        const alpha = edgeCoverage[p];
+        if (!alpha) continue;
         const r = pixels[i], g = pixels[i + 1], b = pixels[i + 2];
         const gray = Math.round(0.299 * r + 0.587 * g + 0.114 * b);
         grayData.data[i] = grayData.data[i + 1] = grayData.data[i + 2] = gray;
-        grayData.data[i + 3] = 255;
+        grayData.data[i + 3] = alpha;
         colorData.data[i] = r; colorData.data[i + 1] = g; colorData.data[i + 2] = b;
-        colorData.data[i + 3] = 255;
+        colorData.data[i + 3] = alpha;
       }
       grayCtx.putImageData(grayData, 0, 0);
       colorCtx.putImageData(colorData, 0, 0);
@@ -155,12 +184,12 @@
           const cx = Math.min(W - 1, Math.max(0, Math.round(x + width / 2)));
           const cy = Math.min(H - 1, Math.max(0, Math.round(y)));
           const pixel = cy * W + cx, i = pixel * 4;
-          const isBackground = background[pixel] === 1;
-          const r = isBackground ? 6 : pixels[i];
-          const g = isBackground ? 7 : pixels[i + 1];
-          const b = isBackground ? 10 : pixels[i + 2];
-          const lum = isBackground ? 0.015 : (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-          words.push({ text, x, y, width, r, g, b, lum, seed: Math.random() * 10 });
+          const alpha = edgeCoverage[pixel] / 255;
+          const r = alpha < 0.08 ? 6 : pixels[i];
+          const g = alpha < 0.08 ? 7 : pixels[i + 1];
+          const b = alpha < 0.08 ? 10 : pixels[i + 2];
+          const lum = alpha < 0.08 ? 0.015 : (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+          words.push({ text, x, y, width, r, g, b, lum, alpha, seed: Math.random() * 10 });
           x += width + 2;
         }
       }
@@ -194,6 +223,7 @@
         const pointerX = W / 2 + (mouse.x - W / 2) / zoom;
         const pointerY = H / 2 + (mouse.y - H / 2) / zoom;
         for (const wd of words) {
+          if (wd.alpha < 0.04) continue;
           const dx = wd.x + wd.width / 2 - pointerX;
           const dy = wd.y - pointerY;
           const near = Math.exp(-(dx * dx + dy * dy) / (HOVER * HOVER));
@@ -203,9 +233,11 @@
           const g = Math.round(grey + (wd.g - grey) * colorAmount);
           const b = Math.round(grey + (wd.b - grey) * colorAmount);
           const lift = near * 5 * Math.sin(t / 400 + wd.seed);
+          ctx.globalAlpha = wd.alpha;
           ctx.fillStyle = `rgb(${r},${g},${b})`;
           ctx.fillText(wd.text, wd.x, wd.y - lift);
         }
+        ctx.globalAlpha = 1;
         ctx.restore();
         const titleProgress = Math.max(0, 1 - (t - introStart) / 3200);
         if (titleProgress > 0) {
