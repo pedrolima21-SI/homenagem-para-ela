@@ -61,24 +61,26 @@
       '愛してる', '사랑해', 'ฉันรักคุณ', 'Anh yêu em', 'Aku cinta kamu', 'Mahal kita', 'Nakupenda'
     ];
     const W = 1080, H = 1920;
-    const FONT_PX = 6;
-    const LINE = 7;
-    const HOVER = 85;
+    const FONT_PX = 11;
+    const LINE = 11;
+    const HOVER = 170;
     const cv = document.getElementById('stage');
     const ctx = cv.getContext('2d');
     const src = document.createElement('canvas');
     const sx = src.getContext('2d', { willReadFrequently: true });
+    const grayPhoto = document.createElement('canvas');
+    const grayCtx = grayPhoto.getContext('2d');
+    const colorPhoto = document.createElement('canvas');
+    const colorCtx = colorPhoto.getContext('2d');
     const statusEl = document.getElementById('hint');
     const countEl = document.getElementById('count');
     let words = [], pixels = null, background = null;
     let mouse = { x: -999, y: -999 }, resetTimer = 0;
     let introStart = 0, lastFrame = 0;
-    let currentImage = null;
     cv.width = W; cv.height = H;
 
     function findLightBackground(data, width, height) {
-      // Darken only bright, nearly neutral pixels connected to the top edge.
-      // This removes the plain wall in this portrait without flattening the face.
+      // Flood-fill near-neutral wall pixels connected to the top or either side.
       const total = width * height;
       const mask = new Uint8Array(total);
       const queue = new Int32Array(total);
@@ -86,11 +88,18 @@
       const isWall = (p) => {
         const i = p * 4, r = data[i], g = data[i + 1], b = data[i + 2];
         const hi = Math.max(r, g, b), lo = Math.min(r, g, b);
-        return hi > 205 && hi - lo < 48 && (r + g + b) / 3 > 190;
+        return hi > 145 && hi - lo < 34;
+      };
+      const enqueue = (p) => {
+        if (!mask[p] && isWall(p)) { mask[p] = 1; queue[tail++] = p; }
       };
       for (let x = 0; x < width; x++) {
-        const p = x;
-        if (!mask[p] && isWall(p)) { mask[p] = 1; queue[tail++] = p; }
+        enqueue(x);
+        enqueue((height - 1) * width + x);
+      }
+      for (let y = 1; y < height - 1; y++) {
+        enqueue(y * width);
+        enqueue(y * width + width - 1);
       }
       while (head < tail) {
         const p = queue[head++], x = p % width;
@@ -104,23 +113,37 @@
     }
 
     function layout(img) {
-      currentImage = img;
-      // Crop the wide source to a vertical frame around her face and hair.
-      const sourceAspect = img.naturalWidth / img.naturalHeight;
-      const targetAspect = W / H;
-      let cropW = img.naturalWidth, cropH = img.naturalHeight, cropX = 0, cropY = 0;
-      if (sourceAspect > targetAspect) {
-        cropW = img.naturalHeight * targetAspect;
-        cropX = (img.naturalWidth - cropW) / 2;
-      } else {
-        cropH = img.naturalWidth / targetAspect;
-        cropY = (img.naturalHeight - cropH) / 2;
-      }
+      // Fixed 760 px crop centered at x=750, then fit it across the 9:16 canvas.
+      const cropW = Math.min(760, img.naturalWidth);
+      const cropX = Math.max(0, Math.min(img.naturalWidth - cropW, 750 - cropW / 2));
+      const cropH = img.naturalHeight;
+      const drawH = W * cropH / cropW;
+      const drawY = (H - drawH) / 2;
       src.width = W; src.height = H;
-      sx.drawImage(img, cropX, cropY, cropW, cropH, 0, 0, W, H);
+      sx.fillStyle = '#e6e6e6';
+      sx.fillRect(0, 0, W, H);
+      sx.imageSmoothingEnabled = true;
+      sx.imageSmoothingQuality = 'high';
+      sx.drawImage(img, cropX, 0, cropW, cropH, 0, drawY, W, drawH);
       const imageData = sx.getImageData(0, 0, W, H);
       pixels = imageData.data;
       background = findLightBackground(pixels, W, H);
+      grayPhoto.width = colorPhoto.width = W;
+      grayPhoto.height = colorPhoto.height = H;
+      const grayData = grayCtx.createImageData(W, H);
+      const colorData = colorCtx.createImageData(W, H);
+      for (let p = 0; p < W * H; p++) {
+        const i = p * 4;
+        if (background[p]) continue;
+        const r = pixels[i], g = pixels[i + 1], b = pixels[i + 2];
+        const gray = Math.round(0.299 * r + 0.587 * g + 0.114 * b);
+        grayData.data[i] = grayData.data[i + 1] = grayData.data[i + 2] = gray;
+        grayData.data[i + 3] = 255;
+        colorData.data[i] = r; colorData.data[i + 1] = g; colorData.data[i + 2] = b;
+        colorData.data[i + 3] = 255;
+      }
+      grayCtx.putImageData(grayData, 0, 0);
+      colorCtx.putImageData(colorData, 0, 0);
       ctx.font = `600 ${FONT_PX}px Georgia, serif`;
       ctx.textBaseline = 'middle';
       words = [];
@@ -157,18 +180,28 @@
         const introProgress = Math.min(1, Math.max(0, (t - introStart) / 7600));
         const easeOut = 1 - Math.pow(1 - introProgress, 3);
         const zoom = 2.05 - 1.045 * easeOut + 0.004 * Math.sin(t / 6500);
+        const revealProgress = Math.max(0, Math.min(1, (t - introStart - 9000) / 5000));
+        const colorReveal = 0.70 * (revealProgress * revealProgress * (3 - 2 * revealProgress));
         ctx.translate(W / 2, H / 2);
         ctx.scale(zoom, zoom);
         ctx.translate(-W / 2, -H / 2);
+        ctx.globalAlpha = 0.34;
+        ctx.drawImage(grayPhoto, 0, 0);
+        ctx.globalAlpha = colorReveal;
+        ctx.drawImage(colorPhoto, 0, 0);
+        ctx.globalAlpha = 1;
         ctx.font = `600 ${FONT_PX}px Georgia, serif`;
+        const pointerX = W / 2 + (mouse.x - W / 2) / zoom;
+        const pointerY = H / 2 + (mouse.y - H / 2) / zoom;
         for (const wd of words) {
-          const dx = wd.x + wd.width / 2 - mouse.x;
-          const dy = wd.y - mouse.y;
+          const dx = wd.x + wd.width / 2 - pointerX;
+          const dy = wd.y - pointerY;
           const near = Math.exp(-(dx * dx + dy * dy) / (HOVER * HOVER));
-          const grey = Math.round(255 * Math.max(0, Math.min(1, (wd.lum - 0.015) * 1.38)));
-          const r = Math.round(grey + (wd.r - grey) * near);
-          const g = Math.round(grey + (wd.g - grey) * near);
-          const b = Math.round(grey + (wd.b - grey) * near);
+          const grey = Math.round(255 * Math.min(1, Math.pow(wd.lum, 0.75) * 1.25));
+          const colorAmount = Math.max(near, colorReveal);
+          const r = Math.round(grey + (wd.r - grey) * colorAmount);
+          const g = Math.round(grey + (wd.g - grey) * colorAmount);
+          const b = Math.round(grey + (wd.b - grey) * colorAmount);
           const lift = near * 5 * Math.sin(t / 400 + wd.seed);
           ctx.fillStyle = `rgb(${r},${g},${b})`;
           ctx.fillText(wd.text, wd.x, wd.y - lift);
@@ -204,12 +237,10 @@
       const immersive = document.getElementById('app').classList.toggle('immersive');
       document.getElementById('fullscreen').textContent = immersive ? '× Sair' : '⛶ Tela cheia';
     });
-    window.addEventListener('resize', () => { if (currentImage) layout(currentImage); });
-
     const portrait = new Image();
     portrait.onload = () => layout(portrait);
     portrait.onerror = () => { statusEl.style.display = 'block'; statusEl.textContent = 'Não foi possível carregar a foto do retrato.'; };
-    portrait.src = 'assets/foto-pessoa-amada.png';
+    portrait.src = 'assets/foto-pessoa-amada.jpg';
     requestAnimationFrame(draw);
   </script>
 </body>

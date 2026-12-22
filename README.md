@@ -1,6 +1,6 @@
 # Uma carta de amor em retrato
 
-Adaptação vertical 9:16 inspirada no starter **Love Letter Portrait**, de Arpita Gupta (`@arpita_techai`). A foto é enquadrada de perto e transformada em milhares de pequenas declarações de amor, com variações em português e equivalentes em outros idiomas. A parede clara ligada à borda superior é escurecida para destacar o rosto. A abertura começa aproximada e se afasta até revelar o retrato; ao passar o cursor ou tocar na imagem, as palavras revelam a cor original. Há também um modo imersivo para ampliar o retrato dentro da página.
+Adaptação vertical 9:16 inspirada no starter **Love Letter Portrait**, de Arpita Gupta (`@arpita_techai`). Um recorte de 760 px da foto, centrado em x=750, é transformado em milhares de pequenas declarações de amor, com variações em português e equivalentes em outros idiomas. A parede clara conectada ao topo ou às laterais é removida do retrato formado por palavras; uma versão em cinza aparece suavemente atrás do texto. Após 9 segundos, a cor surge durante 5 segundos. O retrato começa aproximado e se afasta para revelar o enquadramento; toque ou cursor também revelam a cor. Há modo imersivo para ampliar o retrato.
 
 ## Abrir o projeto
 
@@ -18,7 +18,7 @@ Depois acesse `http://localhost:8000`. Também funciona com a extensão **Live S
 
 ## Personalizar
 
-- A foto inicial está em `assets/foto-pessoa-amada.png`. Para usar outra imagem, substitua esse arquivo mantendo o mesmo nome.
+- A foto inicial está em `assets/foto-pessoa-amada.jpg` (JPEG com qualidade 90). Para usar outra imagem, substitua esse arquivo mantendo o mesmo nome.
 - O texto, densidade das palavras e área de cor estão no início do bloco `<script>` em `index.html`, nas constantes `WORDS`, `FONT_PX`, `LINE` e `HOVER`.
 - O processamento acontece no navegador. A imagem não é enviada a um servidor.
 
