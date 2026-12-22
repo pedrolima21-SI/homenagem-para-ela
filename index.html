@@ -240,7 +240,7 @@
     const portrait = new Image();
     portrait.onload = () => layout(portrait);
     portrait.onerror = () => { statusEl.style.display = 'block'; statusEl.textContent = 'Não foi possível carregar a foto do retrato.'; };
-    portrait.src = 'assets/foto-pessoa-amada.jpg';
+    portrait.src = 'assets/foto-pessoa-amada.jpg?v=2';
     requestAnimationFrame(draw);
   </script>
 </body>
