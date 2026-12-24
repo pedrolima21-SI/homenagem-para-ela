@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a25">
+  <meta name="description" content="Uma pequena viagem de Natal para alguém que mora no meu coração.">
+  <title>Correio de Natal — para você</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #101a25;
+      --night-soft: #182635;
+      --cream: #fff8e9;
+      --paper: #fffaf0;
+      --ink: #28313a;
+      --gold: #e9c783;
+      --red: #b85d58;
+      --green: #54766b;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--night); }
+    body {
+      min-height: 100svh; margin: 0; overflow-x: hidden; color: var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+      background: radial-gradient(ellipse at 50% 0%, #2b3b49 0, #182635 43%, #101a25 78%);
+    }
+    button { font: inherit; }
+    .snow, .stars { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+    .stars { opacity: .75; background-image: radial-gradient(1px 1px at 11% 18%,#fff 98%,transparent),radial-gradient(1px 1px at 73% 12%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 88% 37%,#fff 98%,transparent),radial-gradient(1px 1px at 32% 43%,#fff 98%,transparent),radial-gradient(1px 1px at 62% 63%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 19% 76%,#fff 98%,transparent),radial-gradient(1px 1px at 84% 82%,#fff 98%,transparent); }
+    .flake { position: absolute; top: -18px; color: #fff; opacity: .64; animation: fall linear infinite; }
+    @keyframes fall { to { transform: translate3d(18px, 110vh, 0) rotate(180deg); } }
+    .page { position: relative; z-index: 1; width: min(100% - 32px, 760px); margin: 0 auto; padding: 34px 0 46px; }
+    .masthead { display:flex; justify-content:space-between; align-items:center; gap:12px; color:#d8caa9; font: 10px/1.4 Arial,sans-serif; letter-spacing:.2em; text-transform:uppercase; }
+    .masthead span:last-child { text-align:right; }
+    .intro { text-align:center; padding: clamp(44px, 9vh, 92px) 0 30px; }
+    .eyebrow { color:var(--gold); font: 11px Arial,sans-serif; letter-spacing:.24em; text-transform:uppercase; }
+    h1 { margin:14px auto 12px; max-width:620px; font-size:clamp(38px, 9vw, 66px); line-height:.98; font-weight:400; letter-spacing:-.035em; }
+    .intro p { max-width:440px; margin:0 auto; color:#d9d9d4; font-size:clamp(16px,4vw,19px); line-height:1.65; }
+    .scene { display:grid; justify-items:center; min-height:320px; padding:20px 0 10px; }
+    .envelope-wrap { position:relative; width:min(100%, 430px); height:260px; display:grid; place-items:center; perspective:900px; }
+    .envelope { position:relative; width:min(82vw, 360px); height:216px; border:1px solid #ddbd7d; border-radius:4px; background:#b85d58; box-shadow:0 24px 60px #0006, inset 0 0 0 8px #b85d5818; cursor:pointer; transition:transform .35s ease; }
+    .envelope:hover { transform:translateY(-5px) rotate(-1deg); }
+    .envelope::before { content:""; position:absolute; inset:0; background:linear-gradient(145deg,transparent 49.5%,#9d4c4b 50%) left/50% 100% no-repeat,linear-gradient(215deg,transparent 49.5%,#a7504d 50%) right/50% 100% no-repeat; border-radius:4px; }
+    .envelope::after { content:""; position:absolute; inset:0; background:linear-gradient(35deg,transparent 49%,#c56c62 50%) left/50% 100% no-repeat,linear-gradient(-35deg,transparent 49%,#c56c62 50%) right/50% 100% no-repeat; clip-path:polygon(0 0,100% 0,50% 63%); }
+    .flap { position:absolute; z-index:2; inset:0 0 auto; height:62%; background:#d17a6b; clip-path:polygon(0 0,100% 0,50% 100%); transform-origin:top; transition:transform .8s cubic-bezier(.2,.7,.2,1); filter:drop-shadow(0 3px 2px #0002); }
+    .seal { position:absolute; z-index:4; left:50%; top:48%; translate:-50% -50%; width:48px; height:48px; display:grid; place-items:center; border-radius:50%; border:1px solid #f4d99e; color:#f8e3b5; background:#8c3d40; font-size:21px; box-shadow:0 2px 7px #0003; transition:opacity .25s; }
+    .letter-peek { position:absolute; z-index:1; left:9%; right:9%; top:11%; height:72%; border-radius:3px; background:var(--paper); color:#3b3c39; padding:23px 18px; text-align:center; transform:translateY(0); transition:transform .8s .15s ease; }
+    .letter-peek small { display:block; color:#9a7650; font:9px Arial,sans-serif; letter-spacing:.2em; text-transform:uppercase; }
+    .letter-peek strong { display:block; margin-top:14px; font-size:clamp(19px,5vw,25px); font-weight:400; }
+    .envelope.open .flap { transform:rotateX(180deg); z-index:0; }
+    .envelope.open .letter-peek { transform:translateY(-80px); }
+    .envelope.open .seal { opacity:0; }
+    .open-label { margin:4px 0 0; color:#e9c783; font:11px Arial,sans-serif; letter-spacing:.18em; text-transform:uppercase; }
+    .letter { width:min(100%, 570px); padding:clamp(24px,6vw,44px); color:var(--ink); background:var(--paper); border:1px solid #ead9b4; box-shadow:0 22px 60px #0004; opacity:0; transform:translateY(22px); transition:opacity .65s ease,transform .65s ease; display:none; }
+    .letter.visible { display:block; opacity:1; transform:translateY(0); }
+    .letter-top { display:flex; justify-content:space-between; color:#95784e; font:9px Arial,sans-serif; letter-spacing:.16em; text-transform:uppercase; }
+    .letter h2 { margin:25px 0 20px; font-size:clamp(27px,7vw,38px); font-weight:400; }
+    .letter-copy { min-height:178px; font-size:clamp(16px,4vw,19px); line-height:1.75; }
+    .line { display:block; opacity:0; transform:translateY(7px); transition:opacity .55s ease, transform .55s ease; }
+    .line.show { opacity:1; transform:translateY(0); }
+    .signature { margin:22px 0 0; color:#95554e; font-style:italic; font-size:21px; }
+    .continue { display:block; margin:20px auto 0; min-height:48px; padding:12px 21px; border:1px solid #956b3d; border-radius:2px; background:#254538; color:#fff8e9; cursor:pointer; transition:background .2s,transform .2s; }
+    .continue:hover { background:#32614d; transform:translateY(-1px); }
+    .wishes { display:none; width:min(100%,570px); margin-top:18px; }
+    .wishes.visible { display:block; animation:rise .6s both; }
+    @keyframes rise { from {opacity:0;transform:translateY(12px)} to {opacity:1;transform:translateY(0)} }
+    .wishes h2 { margin:8px 0 16px; text-align:center; font-weight:400; font-size:clamp(25px,6vw,34px); }
+    .wish-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+    .wish { min-height:142px; padding:16px 12px; border:1px solid #d5bd8a; border-radius:3px; color:var(--cream); background:linear-gradient(150deg,#304a43,#21352f); cursor:pointer; text-align:center; transition:transform .25s,border-color .25s,background .25s; }
+    .wish:hover,.wish[aria-expanded="true"] { transform:translateY(-3px); border-color:var(--gold); background:linear-gradient(150deg,#3c5b4f,#263d35); }
+    .wish .icon { display:block; margin:4px 0 13px; font-size:25px; }
+    .wish strong { font-size:15px; font-weight:400; }
+    .wish-text { display:none; margin:12px 0 0; color:#e9dfc9; font:13px/1.45 Arial,sans-serif; }
+    .wish[aria-expanded="true"] .wish-text { display:block; }
+    .final { display:none; margin:20px auto 0; text-align:center; }
+    .final.visible { display:block; animation:rise .5s both; }
+    .final p { margin:0 0 14px; color:#f1dec0; font-size:19px; font-style:italic; }
+    .kiss { border:1px solid var(--gold); background:transparent; color:var(--cream); border-radius:99px; padding:12px 20px; cursor:pointer; }
+    .kiss:hover { background:#e9c7831c; }
+    .footer { margin:42px 0 0; text-align:center; color:#aeb6b5; font:10px Arial,sans-serif; letter-spacing:.16em; text-transform:uppercase; }
+    .burst { position:fixed; z-index:5; left:50%; top:50%; pointer-events:none; font-size:20px; animation:burst 1.4s ease-out forwards; }
+    @keyframes burst { from {opacity:1;transform:translate(-50%,-50%) scale(.5)} to {opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.35) rotate(20deg)} }
+    @media(max-width:520px) { .page{width:min(100% - 24px,760px);padding-top:24px}.intro{padding-top:48px}.scene{min-height:290px}.wish-grid{grid-template-columns:1fr}.wish{min-height:unset;padding:13px 15px;text-align:left}.wish .icon{display:inline-block;margin:0 10px 0 0}.wish-text{margin-left:38px}.letter-copy{min-height:200px} }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important } }
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <main class="page">
+    <header class="masthead"><span>Correio do Polo Norte</span><span>Uma entrega<br>para o meu amor</span></header>
+    <section class="intro" id="intro">
+      <div class="eyebrow">Natal · apesar da distância</div>
+      <h1>Uma carta que<br>encontrou você</h1>
+      <p>Tem presentes que não cabem numa caixa. Este aqui vai em palavras, embrulhado com todo o carinho que eu queria te entregar pessoalmente.</p>
+    </section>
+    <section class="scene" aria-label="Carta de Natal interativa">
+      <div class="envelope-wrap" id="envelopeWrap">
+        <button class="envelope" id="envelope" aria-label="Abrir a carta de Natal">
+          <span class="letter-peek"><small>Uma mensagem especial</small><strong>Para quem faz<br>meu mundo mais bonito</strong></span>
+          <span class="flap"></span><span class="seal" aria-hidden="true">♥</span>
+        </button>
+        <p class="open-label" id="openLabel">Toque no envelope para abrir</p>
+      </div>
+      <article class="letter" id="letter" aria-live="polite">
+        <div class="letter-top"><span>24 de dezembro</span><span>Com carinho, sempre</span></div>
+        <h2>Meu amor,</h2>
+        <div class="letter-copy" id="letterCopy"></div>
+        <p class="signature" id="signature" hidden>Com todo o meu amor ♥</p>
+        <button class="continue" id="continue" hidden>Continuar a surpresa</button>
+      </article>
+      <section class="wishes" id="wishes">
+        <div class="eyebrow" style="text-align:center">Três pequenos presentes</div>
+        <h2>Abra um de cada vez</h2>
+        <div class="wish-grid">
+          <button class="wish" aria-expanded="false"><span class="icon">🕯️</span><strong>O que eu queria te dar</strong><span class="wish-text">Uma noite tranquila, seu sorriso por perto e o abraço que está guardado pra quando a distância acabar.</span></button>
+          <button class="wish" aria-expanded="false"><span class="icon">🎄</span><strong>O que eu queria viver</strong><span class="wish-text">As coisas simples: enfeitar a casa, rir de qualquer bobagem e dividir uma sobremesa depois da ceia.</span></button>
+          <button class="wish" aria-expanded="false"><span class="icon">⭐</span><strong>O que desejo pra nós</strong><span class="wish-text">Mais caminhos lado a lado, mais planos que viram lembranças e muitos Natais no mesmo abraço.</span></button>
+        </div>
+        <div class="final" id="final"><p>Mesmo longe, você é meu lugar favorito. Feliz Natal, meu amor.</p><button class="kiss" id="kiss">Receber um beijo de Natal 💋</button></div>
+      </section>
+    </section>
+    <footer class="footer">Feito à mão · enviado com amor</footer>
+  </main>
+  <script>
+    const snow = document.querySelector('#snow');
+    for (let i = 0; i < 34; i++) {
+      const flake = document.createElement('span');
+      flake.className = 'flake'; flake.textContent = i % 5 === 0 ? '✦' : '·';
+      flake.style.left = `${Math.random() * 100}%`;
+      flake.style.animationDuration = `${8 + Math.random() * 12}s`;
+      flake.style.animationDelay = `${-Math.random() * 18}s`;
+      flake.style.fontSize = `${8 + Math.random() * 11}px`;
+      snow.append(flake);
+    }
+
+    const lines = [
+      'Queria muito estar aí hoje, pertinho de você, dividindo a ceia e roubando um abraço demorado.',
+      'Como ainda não dá, fiz este cantinho para te lembrar que a distância não diminui o que sinto.',
+      'Você deixa meus dias mais leves e até o Natal parece mais bonito quando penso em nós.'
+    ];
+    const envelope = document.querySelector('#envelope');
+    const envelopeWrap = document.querySelector('#envelopeWrap');
+    const letter = document.querySelector('#letter');
+    const copy = document.querySelector('#letterCopy');
+    const continueButton = document.querySelector('#continue');
+    const wishes = document.querySelector('#wishes');
+    let opened = false;
+
+    envelope.addEventListener('click', () => {
+      if (opened) return;
+      opened = true;
+      envelope.classList.add('open');
+      document.querySelector('#openLabel').textContent = 'Uma mensagem chegou';
+      window.setTimeout(() => {
+        envelopeWrap.hidden = true;
+        letter.classList.add('visible');
+        lines.forEach((text, index) => {
+          const line = document.createElement('span');
+          line.className = 'line'; line.textContent = text; copy.append(line);
+          window.setTimeout(() => line.classList.add('show'), 350 + index * 950);
+        });
+        window.setTimeout(() => {
+          document.querySelector('#signature').hidden = false;
+          continueButton.hidden = false;
+        }, 350 + lines.length * 950);
+      }, 700);
+    });
+
+    continueButton.addEventListener('click', () => {
+      letter.hidden = true;
+      wishes.classList.add('visible');
+      wishes.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    const cards = [...document.querySelectorAll('.wish')];
+    cards.forEach(card => card.addEventListener('click', () => {
+      const expanded = card.getAttribute('aria-expanded') === 'true';
+      card.setAttribute('aria-expanded', String(!expanded));
+      if (!expanded && cards.every(item => item === card || item.getAttribute('aria-expanded') === 'true')) {
+        document.querySelector('#final').classList.add('visible');
+      }
+    }));
+    document.querySelector('#kiss').addEventListener('click', () => {
+      const symbols = ['♥', '✦', '♥', '❄', '♡', '✧', '♥', '✦', '♡', '❄', '♥', '✧'];
+      symbols.forEach((symbol, i) => {
+        const particle = document.createElement('span');
+        particle.className = 'burst'; particle.textContent = symbol;
+        const angle = (Math.PI * 2 * i) / symbols.length;
+        const distance = 90 + Math.random() * 110;
+        particle.style.setProperty('--dx', `${Math.cos(angle) * distance}px`);
+        particle.style.setProperty('--dy', `${Math.sin(angle) * distance}px`);
+        particle.style.color = i % 2 ? '#e9c783' : '#d77d78';
+        document.body.append(particle);
+        window.setTimeout(() => particle.remove(), 1500);
+      });
+    });
+  </script>
+</body>
+</html>
+
