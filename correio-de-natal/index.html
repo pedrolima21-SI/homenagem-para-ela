@@ -131,6 +131,9 @@
     .letter { border:4px solid #243346; border-radius:0; background-color:#f5e7b9; box-shadow:8px 8px 0 #0b121d,12px 12px 0 #d6b86d; }
     .letter-top { color:#765b39; }
     .letter h2 { font-family:"Press Start 2P","Courier New",monospace; font-size:clamp(15px,4vw,20px); line-height:1.8; font-weight:normal; }
+    .couple-memory { margin:0 auto 24px; padding:8px; max-width:420px; border:4px solid #243346; background:#e7d49c; box-shadow:5px 5px 0 #c69f56; image-rendering:pixelated; }
+    .couple-memory img { display:block; width:100%; height:auto; border:3px solid #243346; image-rendering:pixelated; }
+    .couple-memory figcaption { padding:11px 4px 3px; color:#765b39; text-align:center; font:7px/1.9 "Press Start 2P","Courier New",monospace; }
     .letter-copy { font-family:"Press Start 2P","Courier New",monospace; font-size:clamp(8px,2.6vw,11px); line-height:2.15; }
     .signature { color:#a23f4e; font-family:"Press Start 2P","Courier New",monospace; font-weight:normal; font-size:9px; line-height:1.8; }
     .continue,.kiss {
@@ -181,6 +184,10 @@
       <article class="letter" id="letter" aria-live="polite">
         <div class="letter-top"><span>24 de dezembro</span><span>Com carinho, sempre</span></div>
         <h2>Meu amor,</h2>
+        <figure class="couple-memory">
+          <img src="assets/nosso-natal-pixel.png" alt="Retrato pixel art do casal sorrindo junto com um buquê de girassóis">
+          <figcaption>Meu lugar favorito é ao seu lado</figcaption>
+        </figure>
         <div class="letter-copy" id="letterCopy"></div>
         <p class="signature" id="signature" hidden>Com todo o meu amor ♥</p>
         <button class="continue" id="continue" hidden>Continuar a surpresa</button>
