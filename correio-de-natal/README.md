@@ -4,7 +4,7 @@ Uma experiência romântica de Natal em pixel art: Pedro e Xayanne aparecem como
 
 ## Personalizar
 
-O projeto usa um `index.html`, a imagem `assets/nosso-natal-pixel.png` e os efeitos `assets/audio/pixel-click.wav` e `assets/audio/pixel-fireworks.wav`. Para mudar a mensagem, edite os textos do array `lines` e dos três botões no HTML.
+O projeto usa um `index.html`, a imagem JPEG otimizada `assets/nosso-natal-pixel.jpg` (qualidade 92, cerca de 408 KB) e os efeitos `assets/audio/pixel-click.wav` e `assets/audio/pixel-fireworks.wav`. Para mudar a mensagem, edite os textos do array `lines` e dos três botões no HTML.
 
 ## Abrir localmente
 
