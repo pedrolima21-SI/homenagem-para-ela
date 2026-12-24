@@ -35,11 +35,11 @@
     body {
       min-height: 100svh; margin: 0; overflow-x: hidden; color: var(--cream);
       font-family: Georgia, "Times New Roman", serif;
-      background: radial-gradient(ellipse at 50% 0%, #2b3b49 0, #182635 43%, #101a25 78%);
+      background: #101827;
     }
     button { font: inherit; }
     .snow, .stars { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
-    .stars { opacity: .75; background-image: radial-gradient(1px 1px at 11% 18%,#fff 98%,transparent),radial-gradient(1px 1px at 73% 12%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 88% 37%,#fff 98%,transparent),radial-gradient(1px 1px at 32% 43%,#fff 98%,transparent),radial-gradient(1px 1px at 62% 63%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 19% 76%,#fff 98%,transparent),radial-gradient(1px 1px at 84% 82%,#fff 98%,transparent); }
+    .stars { opacity:.8; }
     .flake { position: absolute; top: -18px; color: #fff; opacity: .64; animation: fall linear infinite; }
     @keyframes fall { to { transform: translate3d(18px, 110vh, 0) rotate(180deg); } }
     .page { position: relative; z-index: 1; width: min(100% - 32px, 760px); margin: 0 auto; padding: 34px 0 46px; }
@@ -75,7 +75,7 @@
     .continue { display:block; margin:20px auto 0; min-height:48px; padding:12px 21px; border:1px solid #956b3d; border-radius:2px; background:#254538; color:#fff8e9; cursor:pointer; transition:background .2s,transform .2s; }
     .continue:hover { background:#32614d; transform:translateY(-1px); }
     .wishes { display:none; width:min(100%,570px); margin-top:18px; }
-    .wishes.visible { display:block; animation:rise .6s both; }
+    .wishes.visible { display:block; animation:rise .6s steps(5,end) both; }
     @keyframes rise { from {opacity:0;transform:translateY(12px)} to {opacity:1;transform:translateY(0)} }
     .wishes h2 { margin:8px 0 16px; text-align:center; font-weight:400; font-size:clamp(25px,6vw,34px); }
     .wish-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
@@ -86,7 +86,7 @@
     .wish-text { display:none; margin:12px 0 0; color:#e9dfc9; font:13px/1.45 Arial,sans-serif; }
     .wish[aria-expanded="true"] .wish-text { display:block; }
     .final { display:none; margin:20px auto 0; text-align:center; }
-    .final.visible { display:block; animation:rise .5s both; }
+    .final.visible { display:block; animation:rise .5s steps(5,end) both; }
     .final p { margin:0 0 14px; color:#f1dec0; font-size:19px; font-style:italic; }
     .kiss { border:1px solid var(--gold); background:transparent; color:var(--cream); border-radius:99px; padding:12px 20px; cursor:pointer; }
     .kiss:hover { background:#e9c7831c; }
@@ -108,7 +108,7 @@
       font-size:10px; line-height:1.9;
       background-color:#101827;
       background-image:linear-gradient(#182635 2px,transparent 2px),linear-gradient(90deg,#182635 2px,transparent 2px);
-      background-size:16px 16px,16px 16px,auto;
+      background-size:16px 16px,16px 16px;
     }
     .stars { opacity:.8; }
     .flake { color:#d6f1ed; font-family:monospace; font-weight:bold; }
@@ -121,7 +121,7 @@
     .envelope-wrap { height:290px; image-rendering:pixelated; }
     .envelope {
       width:min(82vw,360px); height:216px; border:0; border-radius:0; image-rendering:pixelated;
-      background:#c34f59; box-shadow:0 8px 0 #8a3545,0 16px 0 #0b121d,0 22px 40px #0008;
+      background:#c34f59; box-shadow:0 8px 0 #8a3545,0 16px 0 #0b121d,0 24px 0 #0008;
       image-rendering:pixelated;
     }
     .envelope:hover { transform:translateY(-4px); }
@@ -133,7 +133,7 @@
       background:linear-gradient(45deg,transparent 49%,#d96a66 50%) left/50% 100% no-repeat,linear-gradient(-45deg,transparent 49%,#d96a66 50%) right/50% 100% no-repeat;
       clip-path:polygon(0 0,8% 0,8% 8%,16% 8%,16% 16%,24% 16%,24% 24%,32% 24%,32% 32%,40% 32%,40% 40%,50% 52%,60% 40%,60% 32%,68% 32%,68% 24%,76% 24%,76% 16%,84% 16%,84% 8%,92% 8%,92% 0,100% 0,100% 100%,0 100%);
     }
-    .flap { background:#df7a69; clip-path:polygon(0 0,100% 0,100% 8%,92% 8%,92% 16%,84% 16%,84% 24%,76% 24%,76% 32%,68% 32%,68% 40%,60% 40%,60% 48%,50% 62%,40% 48%,40% 40%,32% 40%,32% 32%,24% 32%,24% 24%,16% 24%,16% 16%,8% 16%,8% 8%,0 8%); }
+    .flap { background:#df7a69; clip-path:polygon(0 0,100% 0,100% 8%,92% 8%,92% 16%,84% 16%,84% 24%,76% 24%,76% 32%,68% 32%,68% 40%,60% 40%,60% 48%,50% 62%,40% 48%,40% 40%,32% 40%,32% 32%,24% 32%,24% 24%,16% 24%,16% 16%,8% 16%,8% 8%,0 8%); filter:none; }
     .seal { border:4px solid #ffd86b; border-radius:0; background:#8a3545; color:#fff1c7; box-shadow:3px 3px 0 #602b3a; image-rendering:pixelated; }
     .letter-peek { border:4px solid #243346; border-radius:0; background:#f5e7b9; box-shadow:4px 4px 0 #c69f56; font-family:"Press Start 2P","Courier New",monospace; }
     .letter-peek small { color:#79583c; font-family:"Press Start 2P","Courier New",monospace; font-size:7px; font-weight:normal; line-height:1.8; }
@@ -156,8 +156,8 @@
     .wishes h2 { font-family:"Press Start 2P","Courier New",monospace; font-size:clamp(14px,3.8vw,20px); line-height:1.8; font-weight:normal; text-shadow:3px 3px 0 #253c51; }
     .wish { border:3px solid #ffd86b; border-radius:0; background:#234c45; box-shadow:4px 4px 0 #0b121d; font-family:"Press Start 2P","Courier New",monospace; }
     .wish:hover,.wish[aria-expanded="true"] { border-color:#fff1c7; background:#306750; transform:translateY(-2px); }
-    .wish strong { font-family:"Press Start 2P","Courier New",monospace; font-size:8px; line-height:1.9; font-weight:normal; }
-    .wish-text { color:#e7f1d7; font-family:"Press Start 2P","Courier New",monospace; font-size:7px; line-height:2; }
+    .wish strong { font-family:"Press Start 2P","Courier New",monospace; font-size:8.5px; line-height:1.9; font-weight:normal; }
+    .wish-text { color:#e7f1d7; font-family:"Press Start 2P","Courier New",monospace; font-size:8.5px; line-height:2; }
     .final p { color:#fff1c7; font-family:"Press Start 2P","Courier New",monospace; font-size:9px; line-height:2.2; }
     .kiss { border:3px solid #ffd86b; background:#b44355; box-shadow:0 5px 0 #752c3c,0 8px 0 #0b121d; }
     .kiss:hover { background:#cf5361; }
@@ -172,26 +172,22 @@
     .wish:nth-child(2) .icon::before { left:11px; top:0; background:#ffd86b; box-shadow:-5px 5px #ffd86b,0 5px #ffd86b,5px 5px #ffd86b,-10px 10px #4c9b72,-5px 10px #4c9b72,0 10px #4c9b72,5px 10px #4c9b72,10px 10px #4c9b72,-10px 15px #347a58,-5px 15px #347a58,0 15px #347a58,5px 15px #347a58,10px 15px #347a58,-15px 20px #347a58,-10px 20px #347a58,-5px 20px #347a58,0 20px #347a58,5px 20px #347a58,10px 20px #347a58,15px 20px #347a58,-5px 25px #8b5b3b,0 25px #8b5b3b,5px 25px #8b5b3b; }
     .wish:nth-child(3) .icon::before { left:11px; top:0; background:#ffd86b; box-shadow:0 5px #ffd86b,-5px 10px #ffd86b,0 10px #fff1c7,5px 10px #ffd86b,0 15px #ffd86b,-5px 20px #ffd86b,0 20px #ffd86b,5px 20px #ffd86b,0 25px #ffd86b; }
     .distance-card { width:min(100%,500px); margin:0 auto 12px; padding:13px 12px 15px; border:3px solid #ffd86b; background:#182635; box-shadow:5px 5px 0 #b44355; text-align:center; }
-    .distance-top { margin:0; color:#b8d9d1; font:6px/1.9 "Press Start 2P","Courier New",monospace; }
+    .distance-top { margin:0; color:#b8d9d1; font:7px/1.9 "Press Start 2P","Courier New",monospace; }
     .distance-km { display:block; margin:7px 0 2px; color:#ffd86b; font:clamp(10px,3vw,13px)/1.8 "Press Start 2P","Courier New",monospace; }
     .pixel-map { position:relative; display:flex; align-items:center; justify-content:space-between; width:min(100%,380px); height:42px; margin:8px auto 0; }
     .pixel-map::before { content:""; position:absolute; z-index:0; left:18px; right:18px; top:19px; height:4px; background:repeating-linear-gradient(90deg,#e9c783 0 7px,transparent 7px 13px); }
-    .map-city { position:relative; z-index:1; width:13px; height:13px; border:3px solid #fff1c7; background:#c34f59; box-shadow:2px 2px 0 #0b121d; }
-    .map-city.end { background:#4c9b72; }
-    .map-heart { position:relative; z-index:2; display:grid; place-items:center; width:27px; height:27px; border:3px solid #ffd86b; background:#b44355; color:#fff1c7; box-shadow:3px 3px 0 #0b121d; font:10px/1 "Press Start 2P",monospace; animation:routePulse 1.3s steps(2,end) infinite; }
-    @keyframes routePulse { 50% { transform:translateY(-3px); color:#ffd86b; } }
-    .map-labels { display:flex; justify-content:space-between; gap:8px; color:#fff1c7; font:6px/1.8 "Press Start 2P","Courier New",monospace; }
+    .map-labels { display:flex; justify-content:space-between; gap:8px; color:#fff1c7; font:7px/1.8 "Press Start 2P","Courier New",monospace; }
+    .map-labels span { width:49%; overflow-wrap:anywhere; }
     .map-labels span:last-child { text-align:right; }
-    .distance-caption { margin:8px 0 0; color:#b8d9d1; font:6px/1.8 "Press Start 2P","Courier New",monospace; }
+    .distance-caption { margin:8px 0 0; color:#b8d9d1; font:7px/1.8 "Press Start 2P","Courier New",monospace; }
     .journey-progress { width:min(100%,500px); margin:0 auto 10px; }
     .journey-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:0; padding:0; list-style:none; }
     .journey-step { display:flex; align-items:center; justify-content:center; gap:6px; min-height:34px; color:#84999a; font:6px/1.7 "Press Start 2P","Courier New",monospace; }
     .step-number { display:grid; place-items:center; width:20px; height:20px; border:2px solid #647878; color:#9fb0aa; }
     .journey-step[aria-current="step"] { color:#fff1c7; }
     .journey-step[aria-current="step"] .step-number,.journey-step.complete .step-number { border-color:#ffd86b; background:#b44355; color:#fff1c7; box-shadow:2px 2px 0 #0b121d; }
-    .journey-step.complete .step-number::after { content:"✓"; }
-    .pixel-map .map-city { position:absolute; top:14px; left:0; }
-    .pixel-map .map-city.end { left:auto; right:0; }
+    .journey-step.complete .step-number { font-size:0; }
+    .journey-step.complete .step-number::after { content:"✓"; font-size:8px; line-height:1; }
     .pixel-map .map-heart { position:absolute; top:7px; left:8%; transform:translateX(-50%); animation:heartJourney 2.4s steps(18,end) forwards; }
     @keyframes heartJourney { from { left:8%; } to { left:92%; } }
     .distance-card.delivered .map-heart { left:92%; animation:none; }
@@ -202,8 +198,8 @@
     .wish:nth-child(1)[aria-expanded="true"] .icon::before { animation:candleIgnite .65s steps(5,end) 1; }
     .wish:nth-child(2)[aria-expanded="true"] .icon::before { animation:treeTwinkle 1s steps(4,end) 2; }
     .wish:nth-child(3)[aria-expanded="true"] .icon::before { animation:starBlink .8s steps(2,end) 2; }
-    @keyframes candleIgnite { 0% { filter:none; transform:scale(.8); } 40%,100% { filter:drop-shadow(0 0 8px #ffd86b) brightness(1.5); transform:scale(1.12); } }
-    @keyframes treeTwinkle { 50% { filter:drop-shadow(0 0 8px #ffd86b) brightness(1.5); } }
+    @keyframes candleIgnite { 0% { filter:none; transform:scale(.8); } 40%,100% { filter:brightness(1.7); transform:scale(1.12); } }
+    @keyframes treeTwinkle { 50% { filter:brightness(1.7); } }
     @keyframes starBlink { 50% { opacity:.25; transform:scale(.8); } }
     .last-surprise { margin:16px auto 0; padding:14px; max-width:390px; border:3px solid #ffd86b; background:#243346; color:#fff1c7; box-shadow:4px 4px 0 #0b121d; font:8px/2 "Press Start 2P","Courier New",monospace; }
     .last-surprise.revealed { animation:surprisePop .55s steps(5,end) both; }
@@ -216,16 +212,17 @@
     .wish-text { font-size:8px; line-height:2.1; }
     .continue,.kiss { min-height:48px; font-family:"Press Start 2P","Courier New",monospace; }
     @media(max-width:520px) {
-      .journey-step { flex-direction:column; gap:3px; min-height:46px; font-size:6px; }
+      .journey-step { flex-direction:column; gap:3px; min-height:46px; font-size:6.5px; }
       .step-number { width:22px; height:22px; }
       .wish { min-height:72px; padding:14px 12px; }
-      .wish strong { font-size:8px; }
-      .wish-text { font-size:7.5px; }
+      .wish strong { font-size:8.5px; }
+      .wish-text { font-size:8px; }
       .letter-copy { font-size:10px; }
-      .distance-caption,.map-labels { font-size:5.5px; }
+      .map-labels { font-size:6.5px; }
+      .distance-caption { font-size:6.5px; }
     }
     .route-star { position:absolute; width:4px; height:4px; background:#a9c6bd; opacity:.2; box-shadow:4px 0 #a9c6bd,0 4px #a9c6bd,4px 4px #a9c6bd; transition:opacity .12s steps(2,end),filter .12s steps(2,end); }
-    .route-star.lit { opacity:1; background:#ffd86b; box-shadow:4px 0 #ffd86b,0 4px #ffd86b,4px 4px #ffd86b; filter:drop-shadow(0 0 7px #ffd86b); }
+    .route-star.lit { opacity:1; background:#ffd86b; box-shadow:4px 0 #ffd86b,0 4px #ffd86b,4px 4px #ffd86b,8px 0 #9b6d36,0 8px #9b6d36; filter:none; }
     .avatar { position:absolute; z-index:2; bottom:0; width:24px; height:36px; image-rendering:pixelated; }
     .avatar-pedro { left:0; }
     .avatar-xayanne { right:0; }
@@ -234,7 +231,7 @@
       box-shadow:3px 3px 0 #0b121d; font-family:"Press Start 2P","Courier New",monospace;
       cursor:pointer; image-rendering:pixelated;
     }
-    .sound-toggle { min-width:116px; min-height:42px; padding:6px; font-size:6px; line-height:1.7; }
+    .sound-toggle { min-width:116px; min-height:42px; padding:6px; font-size:7px; line-height:1.7; }
     .sound-toggle[aria-pressed="true"] { border-color:#c34f59; background:#347a58; color:#fff1c7; }
     .secret-star { display:block; width:42px; height:42px; margin:12px auto 0; padding:0; color:#ffd86b; font-size:17px; animation:secretTwinkle 1.2s steps(2,end) infinite; }
     @keyframes secretTwinkle { 50% { color:#fff1c7; transform:translateY(-2px); } }
@@ -294,7 +291,7 @@
           </svg>
         </div>
         <div class="map-labels" aria-hidden="true"><span>Pedro · Belo Jardim/PE</span><span>Xayanne · Belém do Piauí/PI</span></div>
-        <p class="distance-caption" id="distanceCaption">em linha reta · preparando a entrega do abraço</p>
+      <p class="distance-caption" id="distanceCaption" aria-live="polite">em linha reta · preparando a entrega do abraço</p>
       </section>
       <div class="envelope-wrap" id="envelopeWrap">
         <button class="envelope" id="envelope" aria-label="Abrir a carta de Natal" disabled>
@@ -320,9 +317,9 @@
         <div class="eyebrow" style="text-align:center">Três pequenos presentes</div>
         <h2>Abra um de cada vez</h2>
         <div class="wish-grid">
-          <button class="wish" aria-expanded="false"><span class="icon">🕯️</span><strong>O que eu queria te dar</strong><span class="wish-text">Uma noite tranquila, seu sorriso por perto e o abraço que está guardado pra quando a distância acabar.</span></button>
-          <button class="wish" aria-expanded="false"><span class="icon">🎄</span><strong>O que eu queria viver</strong><span class="wish-text">As coisas simples: enfeitar a casa, rir de qualquer bobagem e dividir uma sobremesa depois da ceia.</span></button>
-          <button class="wish" aria-expanded="false"><span class="icon">⭐</span><strong>O que desejo pra nós</strong><span class="wish-text">Mais caminhos lado a lado, mais planos que viram lembranças e muitos Natais no mesmo abraço.</span></button>
+          <button class="wish" aria-expanded="false"><span class="icon" aria-hidden="true"></span><strong>O que eu queria te dar</strong><span class="wish-text">Uma noite tranquila, seu sorriso por perto e o abraço que está guardado pra quando a distância acabar.</span></button>
+          <button class="wish" aria-expanded="false"><span class="icon" aria-hidden="true"></span><strong>O que eu queria viver</strong><span class="wish-text">As coisas simples: enfeitar a casa, rir de qualquer bobagem e dividir uma sobremesa depois da ceia.</span></button>
+          <button class="wish" aria-expanded="false"><span class="icon" aria-hidden="true"></span><strong>O que desejo pra nós</strong><span class="wish-text">Mais caminhos lado a lado, mais planos que viram lembranças e muitos Natais no mesmo abraço.</span></button>
         </div>
         <div class="final" id="final"><p>Mesmo longe, você é meu lugar favorito. Feliz Natal, meu amor.</p><button class="kiss" id="kiss" aria-controls="last-surprise" aria-expanded="false">Abrir a última surpresa</button><p class="last-surprise" id="last-surprise" hidden>Até o próximo abraço, fica com este beijo e com a certeza de que estou pensando em você. ♥</p></div>
       </section>
@@ -459,13 +456,13 @@
         lines.forEach((text, index) => {
           const line = document.createElement('span');
           line.className = 'line'; line.textContent = text; copy.append(line);
-          window.setTimeout(() => line.classList.add('show'), 350 + index * 950);
+          window.setTimeout(() => line.classList.add('show'), reduceMotion ? 0 : 350 + index * 950);
         });
         window.setTimeout(() => {
           document.querySelector('#signature').hidden = false;
           continueButton.hidden = false;
-        }, 350 + lines.length * 950);
-      }, 700);
+        }, reduceMotion ? 0 : 350 + lines.length * 950);
+      }, reduceMotion ? 0 : 700);
     });
 
     continueButton.addEventListener('click', () => {
@@ -473,17 +470,16 @@
       letter.hidden = true;
       setStage(2);
       wishes.classList.add('visible');
-      wishes.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      wishes.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
     });
     const cards = [...document.querySelectorAll('.wish')];
     cards.forEach(card => card.addEventListener('click', () => {
       playSfx(clickSfx);
       const expanded = card.getAttribute('aria-expanded') === 'true';
       card.setAttribute('aria-expanded', String(!expanded));
-      if (!expanded && cards.every(item => item === card || item.getAttribute('aria-expanded') === 'true')) {
-        document.querySelector('#final').classList.add('visible');
-        setStage(3);
-      }
+      const allExpanded = cards.every(item => item.getAttribute('aria-expanded') === 'true');
+      document.querySelector('#final').classList.toggle('visible', allExpanded);
+      setStage(allExpanded ? 3 : 2);
     }));
     document.querySelector('#kiss').addEventListener('click', event => {
       playSfx(fireworksSfx);
@@ -495,19 +491,21 @@
       button.setAttribute('aria-expanded', 'true');
       button.disabled = true;
       setStage(3, true);
-      const symbols = ['♥', '✦', '♥', '❄', '♡', '✧', '♥', '✦', '♡', '❄', '♥', '✧'];
-      symbols.forEach((symbol, i) => {
-        const particle = document.createElement('span');
-        particle.className = 'burst'; particle.textContent = symbol;
-        const angle = (Math.PI * 2 * i) / symbols.length;
-        const distance = 90 + Math.random() * 110;
-        particle.style.setProperty('--dx', `${Math.cos(angle) * distance}px`);
-        particle.style.setProperty('--dy', `${Math.sin(angle) * distance}px`);
-        particle.style.color = i % 2 ? '#e9c783' : '#d77d78';
-        document.body.append(particle);
-        window.setTimeout(() => particle.remove(), 1500);
-      });
-      launchFireworks();
+      if (!reduceMotion) {
+        const symbols = ['♥', '✦', '♥', '❄', '♡', '✧', '♥', '✦', '♡', '❄', '♥', '✧'];
+        symbols.forEach((symbol, i) => {
+          const particle = document.createElement('span');
+          particle.className = 'burst'; particle.textContent = symbol;
+          const angle = (Math.PI * 2 * i) / symbols.length;
+          const distance = 90 + Math.random() * 110;
+          particle.style.setProperty('--dx', `${Math.cos(angle) * distance}px`);
+          particle.style.setProperty('--dy', `${Math.sin(angle) * distance}px`);
+          particle.style.color = i % 2 ? '#e9c783' : '#d77d78';
+          document.body.append(particle);
+          window.setTimeout(() => particle.remove(), 1500);
+        });
+        launchFireworks();
+      }
     });
 
     function launchFireworks() {
