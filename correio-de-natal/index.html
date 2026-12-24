@@ -85,6 +85,7 @@
     @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important } }
 
     /* Direção de arte: correio de Natal em pixel art */
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
     :root {
       --night:#101827; --night-soft:#182635; --cream:#fff1c7; --paper:#f5e7b9;
       --ink:#243346; --gold:#ffd86b; --red:#c34f59; --green:#4c9b72;
@@ -92,22 +93,23 @@
     }
     body {
       color:#fff1c7;
-      font-family:"Courier New", monospace;
+      font-family:"Press Start 2P","Courier New",monospace;
+      font-size:10px; line-height:1.9;
       background-color:#101827;
-      background-image:linear-gradient(#182635 1px,transparent 1px),linear-gradient(90deg,#182635 1px,transparent 1px),radial-gradient(ellipse at 50% 10%,#2c4760 0,#17273a 52%,#101827 100%);
+      background-image:linear-gradient(#182635 2px,transparent 2px),linear-gradient(90deg,#182635 2px,transparent 2px);
       background-size:16px 16px,16px 16px,auto;
     }
     .stars { opacity:.8; }
     .flake { color:#d6f1ed; font-family:monospace; font-weight:bold; }
     .page { max-width:820px; }
-    .masthead { color:#b8d9d1; font-family:"Courier New",monospace; font-weight:bold; letter-spacing:.12em; }
-    .eyebrow,.open-label,.letter-top,.footer { font-family:"Courier New",monospace; font-weight:bold; letter-spacing:.1em; }
+    .masthead { color:#b8d9d1; font-family:"Press Start 2P","Courier New",monospace; font-size:8px; font-weight:normal; letter-spacing:0; line-height:1.8; }
+    .eyebrow,.open-label,.letter-top,.footer { font-family:"Press Start 2P","Courier New",monospace; font-size:8px; font-weight:normal; letter-spacing:0; line-height:1.8; }
     .eyebrow { color:#ffd86b; }
-    h1 { font-family:"Courier New",monospace; font-weight:900; letter-spacing:-.07em; text-shadow:4px 4px 0 #253c51; }
-    .intro p { color:#d5e1d7; font-family:"Courier New",monospace; font-size:clamp(14px,3vw,17px); }
-    .envelope-wrap { height:290px; }
+    h1 { font-family:"Press Start 2P","Courier New",monospace; font-size:clamp(19px,5.5vw,31px); line-height:1.65; font-weight:normal; letter-spacing:0; text-shadow:4px 4px 0 #253c51; }
+    .intro p { color:#d5e1d7; font-family:"Press Start 2P","Courier New",monospace; font-size:clamp(9px,2.5vw,12px); line-height:2.1; }
+    .envelope-wrap { height:290px; image-rendering:pixelated; }
     .envelope {
-      width:min(82vw,360px); height:216px; border:0; border-radius:0;
+      width:min(82vw,360px); height:216px; border:0; border-radius:0; image-rendering:pixelated;
       background:#c34f59; box-shadow:0 8px 0 #8a3545,0 16px 0 #0b121d,0 22px 40px #0008;
       image-rendering:pixelated;
     }
@@ -121,32 +123,41 @@
       clip-path:polygon(0 0,8% 0,8% 8%,16% 8%,16% 16%,24% 16%,24% 24%,32% 24%,32% 32%,40% 32%,40% 40%,50% 52%,60% 40%,60% 32%,68% 32%,68% 24%,76% 24%,76% 16%,84% 16%,84% 8%,92% 8%,92% 0,100% 0,100% 100%,0 100%);
     }
     .flap { background:#df7a69; clip-path:polygon(0 0,100% 0,100% 8%,92% 8%,92% 16%,84% 16%,84% 24%,76% 24%,76% 32%,68% 32%,68% 40%,60% 40%,60% 48%,50% 62%,40% 48%,40% 40%,32% 40%,32% 32%,24% 32%,24% 24%,16% 24%,16% 16%,8% 16%,8% 8%,0 8%); }
-    .seal { border:4px solid #ffd86b; border-radius:0; background:#8a3545; color:#fff1c7; box-shadow:3px 3px 0 #602b3a; }
-    .letter-peek { border:4px solid #243346; border-radius:0; background:#f5e7b9; box-shadow:4px 4px 0 #c69f56; font-family:"Courier New",monospace; }
-    .letter-peek small { color:#79583c; font-family:"Courier New",monospace; font-weight:bold; }
-    .letter-peek strong { font-family:"Courier New",monospace; font-size:clamp(15px,4vw,21px); font-weight:bold; }
+    .seal { border:4px solid #ffd86b; border-radius:0; background:#8a3545; color:#fff1c7; box-shadow:3px 3px 0 #602b3a; image-rendering:pixelated; }
+    .letter-peek { border:4px solid #243346; border-radius:0; background:#f5e7b9; box-shadow:4px 4px 0 #c69f56; font-family:"Press Start 2P","Courier New",monospace; }
+    .letter-peek small { color:#79583c; font-family:"Press Start 2P","Courier New",monospace; font-size:7px; font-weight:normal; line-height:1.8; }
+    .letter-peek strong { font-family:"Press Start 2P","Courier New",monospace; font-size:clamp(10px,3vw,14px); line-height:1.8; font-weight:normal; }
     .open-label { color:#ffd86b; }
     .letter { border:4px solid #243346; border-radius:0; background-color:#f5e7b9; box-shadow:8px 8px 0 #0b121d,12px 12px 0 #d6b86d; }
     .letter-top { color:#765b39; }
-    .letter h2 { font-family:"Courier New",monospace; font-size:clamp(22px,6vw,31px); font-weight:bold; }
-    .letter-copy { font-family:"Courier New",monospace; font-size:clamp(14px,3.4vw,17px); line-height:1.8; }
-    .signature { color:#a23f4e; font-family:"Courier New",monospace; font-weight:bold; font-size:16px; }
+    .letter h2 { font-family:"Press Start 2P","Courier New",monospace; font-size:clamp(15px,4vw,20px); line-height:1.8; font-weight:normal; }
+    .letter-copy { font-family:"Press Start 2P","Courier New",monospace; font-size:clamp(8px,2.6vw,11px); line-height:2.15; }
+    .signature { color:#a23f4e; font-family:"Press Start 2P","Courier New",monospace; font-weight:normal; font-size:9px; line-height:1.8; }
     .continue,.kiss {
       border:0; border-radius:0; padding:14px 18px; color:#fff1c7; background:#347a58;
       box-shadow:0 5px 0 #1f503e,0 8px 0 #162a34; font-family:"Courier New",monospace; font-weight:bold;
-      text-transform:uppercase; letter-spacing:.04em;
+      text-transform:uppercase; letter-spacing:0; font-size:8px; line-height:1.8;
     }
     .continue:hover { background:#43976d; transform:translateY(-2px); }
-    .wishes h2 { font-family:"Courier New",monospace; font-weight:bold; text-shadow:3px 3px 0 #253c51; }
-    .wish { border:3px solid #ffd86b; border-radius:0; background:#234c45; box-shadow:4px 4px 0 #0b121d; font-family:"Courier New",monospace; }
+    .wishes h2 { font-family:"Press Start 2P","Courier New",monospace; font-size:clamp(14px,3.8vw,20px); line-height:1.8; font-weight:normal; text-shadow:3px 3px 0 #253c51; }
+    .wish { border:3px solid #ffd86b; border-radius:0; background:#234c45; box-shadow:4px 4px 0 #0b121d; font-family:"Press Start 2P","Courier New",monospace; }
     .wish:hover,.wish[aria-expanded="true"] { border-color:#fff1c7; background:#306750; transform:translateY(-2px); }
-    .wish strong { font-family:"Courier New",monospace; font-weight:bold; }
-    .wish-text { color:#e7f1d7; font-family:"Courier New",monospace; font-size:12px; }
-    .final p { color:#fff1c7; font-family:"Courier New",monospace; font-size:16px; }
+    .wish strong { font-family:"Press Start 2P","Courier New",monospace; font-size:8px; line-height:1.9; font-weight:normal; }
+    .wish-text { color:#e7f1d7; font-family:"Press Start 2P","Courier New",monospace; font-size:7px; line-height:2; }
+    .final p { color:#fff1c7; font-family:"Press Start 2P","Courier New",monospace; font-size:9px; line-height:2.2; }
     .kiss { border:3px solid #ffd86b; background:#b44355; box-shadow:0 5px 0 #752c3c,0 8px 0 #0b121d; }
     .kiss:hover { background:#cf5361; }
     .footer { color:#a9c6bd; }
-    @media(max-width:520px) { .wish { text-align:left; } }
+    .flake { top:-12px; width:5px; height:5px; background:#d6f1ed; color:transparent; box-shadow:5px 0 #d6f1ed,0 5px #d6f1ed; animation-timing-function:steps(18,end); }
+    .envelope,.flap,.letter-peek,.seal,.letter,.wish,.continue,.kiss { transition-timing-function:steps(5,end); }
+    .line { transition-timing-function:steps(4,end); }
+    .burst { font-family:"Press Start 2P",monospace; font-size:12px; image-rendering:pixelated; animation-timing-function:steps(8,end); }
+    .icon { position:relative; display:inline-block!important; vertical-align:middle; width:28px; height:32px; margin:0 10px 0 0!important; overflow:visible; font-size:0!important; color:transparent; }
+    .icon::before { content:""; display:block; position:absolute; width:5px; height:5px; left:11px; top:3px; background:#ffd86b; box-shadow:0 5px #ffd86b,0 10px #ffd86b,0 15px #ffd86b; }
+    .wish:nth-child(1) .icon::before { left:11px; top:0; background:#ffd86b; box-shadow:0 5px #ffd86b,-5px 10px #f39b4a,0 10px #f39b4a,5px 10px #f39b4a,-5px 15px #f39b4a,0 15px #f39b4a,5px 15px #f39b4a,-5px 20px #fff1c7,0 20px #fff1c7,5px 20px #fff1c7,-5px 25px #c34f59,0 25px #c34f59,5px 25px #c34f59; }
+    .wish:nth-child(2) .icon::before { left:11px; top:0; background:#ffd86b; box-shadow:-5px 5px #ffd86b,0 5px #ffd86b,5px 5px #ffd86b,-10px 10px #4c9b72,-5px 10px #4c9b72,0 10px #4c9b72,5px 10px #4c9b72,10px 10px #4c9b72,-10px 15px #347a58,-5px 15px #347a58,0 15px #347a58,5px 15px #347a58,10px 15px #347a58,-15px 20px #347a58,-10px 20px #347a58,-5px 20px #347a58,0 20px #347a58,5px 20px #347a58,10px 20px #347a58,15px 20px #347a58,-5px 25px #8b5b3b,0 25px #8b5b3b,5px 25px #8b5b3b; }
+    .wish:nth-child(3) .icon::before { left:11px; top:0; background:#ffd86b; box-shadow:0 5px #ffd86b,-5px 10px #ffd86b,0 10px #fff1c7,5px 10px #ffd86b,0 15px #ffd86b,-5px 20px #ffd86b,0 20px #ffd86b,5px 20px #ffd86b,0 25px #ffd86b; }
+    @media(max-width:520px) { .wish { text-align:left; } .wish strong { font-size:7px; } .wish-text { font-size:6px; } .masthead { font-size:7px; } }
   </style>
 </head>
 <body>
