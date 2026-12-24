@@ -1,6 +1,6 @@
 # Correio de Natal para ela
 
-Uma experiência romântica de Natal em pixel art: ela abre um envelope, encontra uma foto pixelada do casal na carta, acompanha a mensagem em três trechos e revela três desejos interativos. No fim, recebe uma explosão de corações e estrelas.
+Uma experiência romântica de Natal em pixel art: ela abre um envelope, encontra uma foto pixelada do casal na carta, acompanha a mensagem em três trechos e revela três desejos com animações diferentes. A última surpresa mostra uma mensagem e uma explosão de corações e estrelas.
 
 ## Personalizar
 
