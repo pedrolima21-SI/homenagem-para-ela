@@ -181,6 +181,22 @@
     .map-labels { display:flex; justify-content:space-between; gap:8px; color:#fff1c7; font:6px/1.8 "Press Start 2P","Courier New",monospace; }
     .map-labels span:last-child { text-align:right; }
     .distance-caption { margin:8px 0 0; color:#b8d9d1; font:6px/1.8 "Press Start 2P","Courier New",monospace; }
+    .journey-progress { width:min(100%,500px); margin:0 auto 10px; }
+    .journey-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:0; padding:0; list-style:none; }
+    .journey-step { display:flex; align-items:center; justify-content:center; gap:6px; min-height:34px; color:#84999a; font:6px/1.7 "Press Start 2P","Courier New",monospace; }
+    .step-number { display:grid; place-items:center; width:20px; height:20px; border:2px solid #647878; color:#9fb0aa; }
+    .journey-step[aria-current="step"] { color:#fff1c7; }
+    .journey-step[aria-current="step"] .step-number,.journey-step.complete .step-number { border-color:#ffd86b; background:#b44355; color:#fff1c7; box-shadow:2px 2px 0 #0b121d; }
+    .journey-step.complete .step-number::after { content:"✓"; }
+    .pixel-map .map-city { position:absolute; top:14px; left:0; }
+    .pixel-map .map-city.end { left:auto; right:0; }
+    .pixel-map .map-heart { position:absolute; top:7px; left:8%; transform:translateX(-50%); animation:heartJourney 2.4s steps(18,end) forwards; }
+    @keyframes heartJourney { from { left:8%; } to { left:92%; } }
+    .distance-card.delivered .map-heart { left:92%; animation:none; }
+    .distance-card.delivered { border-color:#ffd86b; }
+    .distance-card.delivered .distance-caption { color:#ffd86b; }
+    .envelope:disabled { cursor:wait; }
+    .envelope:disabled:hover { transform:none; }
     .wish:nth-child(1)[aria-expanded="true"] .icon::before { animation:candleIgnite .65s steps(5,end) 1; }
     .wish:nth-child(2)[aria-expanded="true"] .icon::before { animation:treeTwinkle 1s steps(4,end) 2; }
     .wish:nth-child(3)[aria-expanded="true"] .icon::before { animation:starBlink .8s steps(2,end) 2; }
@@ -193,6 +209,19 @@
     .kiss:disabled { opacity:.8; cursor:default; }
     @media(max-width:520px) { .wish { text-align:left; } .wish strong { font-size:7px; } .wish-text { font-size:6px; } .masthead { font-size:7px; } }
     @media(prefers-reduced-motion:reduce) { .map-heart,.wish[aria-expanded="true"] .icon::before { animation:none!important; } }
+    .letter-copy { font-size:clamp(9px,2.8vw,12px); line-height:2.1; }
+    .wish { min-height:64px; }
+    .wish-text { font-size:8px; line-height:2.1; }
+    .continue,.kiss { min-height:48px; font-family:"Press Start 2P","Courier New",monospace; }
+    @media(max-width:520px) {
+      .journey-step { flex-direction:column; gap:3px; min-height:46px; font-size:6px; }
+      .step-number { width:22px; height:22px; }
+      .wish { min-height:72px; padding:14px 12px; }
+      .wish strong { font-size:8px; }
+      .wish-text { font-size:7.5px; }
+      .letter-copy { font-size:10px; }
+      .distance-caption,.map-labels { font-size:5.5px; }
+    }
   </style>
 </head>
 <body>
@@ -205,16 +234,23 @@
       <h1>Uma carta que<br>encontrou você</h1>
       <p>Tem presentes que não cabem numa caixa. Este aqui vai em palavras, embrulhado com todo o carinho que eu queria te entregar pessoalmente.</p>
     </section>
+    <nav class="journey-progress" aria-label="Etapas da surpresa">
+      <ol class="journey-steps">
+        <li class="journey-step" data-stage="1" aria-current="step"><span class="step-number">1</span><span>Carta</span></li>
+        <li class="journey-step" data-stage="2"><span class="step-number">2</span><span>Presentes</span></li>
+        <li class="journey-step" data-stage="3"><span class="step-number">3</span><span>Surpresa</span></li>
+      </ol>
+    </nav>
     <section class="scene" aria-label="Carta de Natal interativa">
-      <section class="distance-card" aria-label="Distância aproximada entre Belo Jardim, Pernambuco, e Belém do Piauí, Piauí: 510 quilômetros em linha reta.">
+      <section class="distance-card" id="distanceCard" aria-label="Distância aproximada entre Belo Jardim, Pernambuco, e Belém do Piauí, Piauí: 510 quilômetros em linha reta.">
         <p class="distance-top">Belo Jardim · PE <span aria-hidden="true">→</span> Belém do Piauí · PI</p>
         <strong class="distance-km">≈ 510 km</strong>
         <div class="pixel-map" aria-hidden="true"><span class="map-city"></span><span class="map-heart">♥</span><span class="map-city end"></span></div>
         <div class="map-labels" aria-hidden="true"><span>Belo Jardim · PE</span><span>Belém do Piauí · PI</span></div>
-        <p class="distance-caption">em linha reta · longe no mapa, juntinhos no coração</p>
+        <p class="distance-caption" id="distanceCaption">em linha reta · preparando a entrega do abraço</p>
       </section>
       <div class="envelope-wrap" id="envelopeWrap">
-        <button class="envelope" id="envelope" aria-label="Abrir a carta de Natal">
+        <button class="envelope" id="envelope" aria-label="Abrir a carta de Natal" disabled>
           <span class="letter-peek"><small>Uma mensagem especial</small><strong>Para quem faz<br>meu mundo mais bonito</strong></span>
           <span class="flap"></span><span class="seal" aria-hidden="true">♥</span>
         </button>
@@ -267,13 +303,36 @@
     const copy = document.querySelector('#letterCopy');
     const continueButton = document.querySelector('#continue');
     const wishes = document.querySelector('#wishes');
+    const distanceCard = document.querySelector('#distanceCard');
+    const envelopeLabel = document.querySelector('#openLabel');
+    const progressSteps = [...document.querySelectorAll('.journey-step')];
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let opened = false;
+
+    function setStage(stage, finished = false) {
+      progressSteps.forEach((item, index) => {
+        const number = index + 1;
+        item.classList.toggle('complete', number < stage || (finished && number === stage));
+        if (number === stage && !finished) item.setAttribute('aria-current', 'step');
+        else item.removeAttribute('aria-current');
+      });
+    }
+
+    function finishDelivery() {
+      distanceCard.classList.add('delivered');
+      document.querySelector('#distanceCaption').textContent = 'entrega concluída · agora abra sua carta';
+      envelope.disabled = false;
+      envelopeLabel.textContent = 'Toque no envelope para abrir';
+    }
+
+    if (reduceMotion) finishDelivery();
+    else window.setTimeout(finishDelivery, 2400);
 
     envelope.addEventListener('click', () => {
       if (opened) return;
       opened = true;
       envelope.classList.add('open');
-      document.querySelector('#openLabel').textContent = 'Uma mensagem chegou';
+      envelopeLabel.textContent = 'Uma mensagem chegou';
       window.setTimeout(() => {
         envelopeWrap.hidden = true;
         letter.classList.add('visible');
@@ -291,6 +350,7 @@
 
     continueButton.addEventListener('click', () => {
       letter.hidden = true;
+      setStage(2);
       wishes.classList.add('visible');
       wishes.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
@@ -300,6 +360,7 @@
       card.setAttribute('aria-expanded', String(!expanded));
       if (!expanded && cards.every(item => item === card || item.getAttribute('aria-expanded') === 'true')) {
         document.querySelector('#final').classList.add('visible');
+        setStage(3);
       }
     }));
     document.querySelector('#kiss').addEventListener('click', event => {
@@ -310,6 +371,7 @@
       button.textContent = 'Beijo recebido ♥';
       button.setAttribute('aria-expanded', 'true');
       button.disabled = true;
+      setStage(3, true);
       const symbols = ['♥', '✦', '♥', '❄', '♡', '✧', '♥', '✦', '♡', '❄', '♥', '✧'];
       symbols.forEach((symbol, i) => {
         const particle = document.createElement('span');
