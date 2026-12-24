@@ -256,7 +256,62 @@
       .photo-dialog { padding:8px; }
     }
     @media(prefers-reduced-motion:reduce) { .secret-star { animation:none; } .route-star { transition:none; } }
-  </style>
+    @media(max-width:520px) {
+      .page { width:min(100% - 28px,820px); padding-top:20px; }
+      .masthead { flex-wrap:wrap; gap:10px; font-size:7px; }
+      .masthead>span:first-child { flex:1 1 38%; }
+      .masthead>span:last-child { flex:1 1 100%; text-align:left; }
+      .sound-toggle { min-width:116px; min-height:44px; }
+      .intro { padding:42px 0 18px; }
+      h1 { font-size:clamp(21px,6.2vw,28px); line-height:1.55; }
+      .intro p { max-width:36ch; font-size:11px; line-height:2.05; }
+      .secret-note { padding:12px; font-size:8px; }
+      .journey-progress { margin-bottom:12px; }
+      .journey-steps { gap:4px; }
+      .journey-step { flex-direction:column; gap:3px; min-height:48px; font-size:7px; }
+      .scene { gap:16px; }
+      .distance-card { padding:14px 10px 15px; }
+      .distance-top { font-size:8px; }
+      .distance-km { font-size:12px; }
+      .pixel-map { height:44px; }
+      .map-labels { gap:10px; font-size:8px; line-height:1.9; overflow-wrap:normal; }
+      .map-labels span { overflow-wrap:normal; }
+      .distance-caption { font-size:8px; line-height:2; }
+      .envelope-wrap { height:260px; }
+      .envelope { width:min(88vw,360px); height:204px; }
+      .letter-peek { padding:50px 10px 36px; }
+      .letter-peek small { font-size:6.5px; }
+      .letter-peek strong { font-size:clamp(10px,3vw,12px); }
+      .letter { padding:18px 15px 22px; }
+      .letter-top { flex-wrap:wrap; justify-content:space-between; font-size:6.5px; }
+      .letter h2 { margin:16px 0 12px; }
+      .couple-memory { margin-bottom:16px; padding:5px; }
+      .couple-memory figcaption { font-size:7px; }
+      .letter-copy { font-size:10px; line-height:2.1; }
+      .continue,.kiss { width:100%; max-width:320px; padding:13px 10px; font-size:8px; }
+      .wishes { margin-top:4px; }
+      .wishes h2 { margin-bottom:14px; font-size:15px; }
+      .wish-grid { grid-template-columns:1fr; gap:10px; }
+      .wish { display:grid; grid-template-columns:42px minmax(0,1fr); align-items:center; min-height:74px; padding:12px; text-align:left; }
+      .icon { grid-row:span 2; margin:auto!important; }
+      .wish strong { align-self:end; font-size:8.5px; line-height:1.8; }
+      .wish-text { margin:7px 0 0; font-size:8.5px; line-height:1.95; }
+      .final { margin-top:18px; }
+      .final p { font-size:8.5px; }
+      .last-surprise { padding:12px; font-size:8px; line-height:2; }
+      .footer { font-size:7px; line-height:2; }
+      .photo-dialog { padding:8px; }
+      .photo-dialog img { max-height:calc(94vh - 68px); }
+    }
+    @media(max-width:360px) {
+      .page { width:calc(100% - 24px); }
+      .sound-toggle { min-width:108px; font-size:6px; }
+      .intro p { font-size:10px; }
+      .distance-card { padding-right:8px; padding-left:8px; }
+      .map-labels { font-size:7.5px; }
+      .letter { padding-right:12px; padding-left:12px; }
+      .wish strong { font-size:8px; }
+    }  </style>
 </head>
 <body>
   <div class="stars" id="stars" aria-hidden="true"></div>
@@ -290,7 +345,7 @@
             <rect x="4" y="1" width="8" height="2" fill="#17151a"/><rect x="2" y="3" width="12" height="4" fill="#17151a"/><rect x="1" y="6" width="3" height="8" fill="#17151a"/><rect x="12" y="6" width="3" height="9" fill="#17151a"/><rect x="4" y="6" width="8" height="7" fill="#d99a70"/><rect x="5" y="8" width="2" height="1" fill="#241b1b"/><rect x="9" y="8" width="2" height="1" fill="#241b1b"/><rect x="6" y="11" width="4" height="1" fill="#9b4c50"/><rect x="3" y="14" width="10" height="6" fill="#dba845"/><rect x="1" y="15" width="2" height="4" fill="#d99a70"/><rect x="13" y="15" width="2" height="4" fill="#d99a70"/><rect x="4" y="20" width="3" height="4" fill="#674239"/><rect x="9" y="20" width="3" height="4" fill="#674239"/>
           </svg>
         </div>
-        <div class="map-labels" aria-hidden="true"><span>Pedro · Belo Jardim/PE</span><span>Xayanne · Belém do Piauí/PI</span></div>
+        <div class="map-labels" aria-hidden="true"><span>Belo Jardim/PE</span><span>Belém do Piauí/PI</span></div>
       <p class="distance-caption" id="distanceCaption" aria-live="polite">em linha reta · preparando a entrega do abraço</p>
       </section>
       <div class="envelope-wrap" id="envelopeWrap">
