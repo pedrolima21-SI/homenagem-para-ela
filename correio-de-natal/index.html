@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101a25">
-  <meta name="description" content="Uma carta de Natal escrita à distância, com um presente que só se abre com você: nossa foto pixelada, desejos especiais e uma última surpresa.">
+  <meta name="description" content="Uma carta de Natal de Belo Jardim a Belém do Piauí: cerca de 510 km em linha reta, uma foto pixelada e surpresas para abrir.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Correio de Natal — uma carta para você">
-  <meta property="og:description" content="Uma carta de Natal escrita à distância, com um presente que só se abre com você.">
+  <meta property="og:description" content="Uma carta de Natal de Belo Jardim a Belém do Piauí: cerca de 510 km em linha reta, uma foto pixelada e surpresas para abrir.">
   <meta property="og:url" content="https://pedrolima21-si.github.io/homenagem-para-ela/correio-de-natal/">
   <meta property="og:image" content="https://pedrolima21-si.github.io/homenagem-para-ela/correio-de-natal/assets/nosso-natal-pixel.png">
   <meta property="og:image:width" content="1448">
@@ -169,10 +169,18 @@
     .wish:nth-child(1) .icon::before { left:11px; top:0; background:#ffd86b; box-shadow:0 5px #ffd86b,-5px 10px #f39b4a,0 10px #f39b4a,5px 10px #f39b4a,-5px 15px #f39b4a,0 15px #f39b4a,5px 15px #f39b4a,-5px 20px #fff1c7,0 20px #fff1c7,5px 20px #fff1c7,-5px 25px #c34f59,0 25px #c34f59,5px 25px #c34f59; }
     .wish:nth-child(2) .icon::before { left:11px; top:0; background:#ffd86b; box-shadow:-5px 5px #ffd86b,0 5px #ffd86b,5px 5px #ffd86b,-10px 10px #4c9b72,-5px 10px #4c9b72,0 10px #4c9b72,5px 10px #4c9b72,10px 10px #4c9b72,-10px 15px #347a58,-5px 15px #347a58,0 15px #347a58,5px 15px #347a58,10px 15px #347a58,-15px 20px #347a58,-10px 20px #347a58,-5px 20px #347a58,0 20px #347a58,5px 20px #347a58,10px 20px #347a58,15px 20px #347a58,-5px 25px #8b5b3b,0 25px #8b5b3b,5px 25px #8b5b3b; }
     .wish:nth-child(3) .icon::before { left:11px; top:0; background:#ffd86b; box-shadow:0 5px #ffd86b,-5px 10px #ffd86b,0 10px #fff1c7,5px 10px #ffd86b,0 15px #ffd86b,-5px 20px #ffd86b,0 20px #ffd86b,5px 20px #ffd86b,0 25px #ffd86b; }
-    .distance-note { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:10px; margin:0 auto 18px; color:#fff1c7; text-align:center; font:7px/1.9 "Press Start 2P","Courier New",monospace; }
-    .distance-note small { flex-basis:100%; color:#b8d9d1; font:6px/1.8 "Press Start 2P","Courier New",monospace; }
-    .pixel-route { color:#ffd86b; letter-spacing:2px; text-shadow:2px 2px #b44355; animation:routePulse 1.4s steps(2,end) infinite; }
-    @keyframes routePulse { 50% { opacity:.48; color:#fff1c7; } }
+    .distance-card { width:min(100%,500px); margin:0 auto 12px; padding:13px 12px 15px; border:3px solid #ffd86b; background:#182635; box-shadow:5px 5px 0 #b44355; text-align:center; }
+    .distance-top { margin:0; color:#b8d9d1; font:6px/1.9 "Press Start 2P","Courier New",monospace; }
+    .distance-km { display:block; margin:7px 0 2px; color:#ffd86b; font:clamp(10px,3vw,13px)/1.8 "Press Start 2P","Courier New",monospace; }
+    .pixel-map { position:relative; display:flex; align-items:center; justify-content:space-between; width:min(100%,380px); height:42px; margin:8px auto 0; }
+    .pixel-map::before { content:""; position:absolute; z-index:0; left:18px; right:18px; top:19px; height:4px; background:repeating-linear-gradient(90deg,#e9c783 0 7px,transparent 7px 13px); }
+    .map-city { position:relative; z-index:1; width:13px; height:13px; border:3px solid #fff1c7; background:#c34f59; box-shadow:2px 2px 0 #0b121d; }
+    .map-city.end { background:#4c9b72; }
+    .map-heart { position:relative; z-index:2; display:grid; place-items:center; width:27px; height:27px; border:3px solid #ffd86b; background:#b44355; color:#fff1c7; box-shadow:3px 3px 0 #0b121d; font:10px/1 "Press Start 2P",monospace; animation:routePulse 1.3s steps(2,end) infinite; }
+    @keyframes routePulse { 50% { transform:translateY(-3px); color:#ffd86b; } }
+    .map-labels { display:flex; justify-content:space-between; gap:8px; color:#fff1c7; font:6px/1.8 "Press Start 2P","Courier New",monospace; }
+    .map-labels span:last-child { text-align:right; }
+    .distance-caption { margin:8px 0 0; color:#b8d9d1; font:6px/1.8 "Press Start 2P","Courier New",monospace; }
     .wish:nth-child(1)[aria-expanded="true"] .icon::before { animation:candleIgnite .65s steps(5,end) 1; }
     .wish:nth-child(2)[aria-expanded="true"] .icon::before { animation:treeTwinkle 1s steps(4,end) 2; }
     .wish:nth-child(3)[aria-expanded="true"] .icon::before { animation:starBlink .8s steps(2,end) 2; }
@@ -184,7 +192,7 @@
     @keyframes surprisePop { from { opacity:0; transform:scale(.7); } to { opacity:1; transform:scale(1); } }
     .kiss:disabled { opacity:.8; cursor:default; }
     @media(max-width:520px) { .wish { text-align:left; } .wish strong { font-size:7px; } .wish-text { font-size:6px; } .masthead { font-size:7px; } }
-    @media(prefers-reduced-motion:reduce) { .distance-note .pixel-route,.wish[aria-expanded="true"] .icon::before { animation:none!important; } }
+    @media(prefers-reduced-motion:reduce) { .map-heart,.wish[aria-expanded="true"] .icon::before { animation:none!important; } }
   </style>
 </head>
 <body>
@@ -198,6 +206,13 @@
       <p>Tem presentes que não cabem numa caixa. Este aqui vai em palavras, embrulhado com todo o carinho que eu queria te entregar pessoalmente.</p>
     </section>
     <section class="scene" aria-label="Carta de Natal interativa">
+      <section class="distance-card" aria-label="Distância aproximada entre Belo Jardim, Pernambuco, e Belém do Piauí, Piauí: 510 quilômetros em linha reta.">
+        <p class="distance-top">Belo Jardim · PE <span aria-hidden="true">→</span> Belém do Piauí · PI</p>
+        <strong class="distance-km">≈ 510 km</strong>
+        <div class="pixel-map" aria-hidden="true"><span class="map-city"></span><span class="map-heart">♥</span><span class="map-city end"></span></div>
+        <div class="map-labels" aria-hidden="true"><span>Belo Jardim · PE</span><span>Belém do Piauí · PI</span></div>
+        <p class="distance-caption">em linha reta · longe no mapa, juntinhos no coração</p>
+      </section>
       <div class="envelope-wrap" id="envelopeWrap">
         <button class="envelope" id="envelope" aria-label="Abrir a carta de Natal">
           <span class="letter-peek"><small>Uma mensagem especial</small><strong>Para quem faz<br>meu mundo mais bonito</strong></span>
@@ -219,7 +234,6 @@
       <section class="wishes" id="wishes">
         <div class="eyebrow" style="text-align:center">Três pequenos presentes</div>
         <h2>Abra um de cada vez</h2>
-        <p class="distance-note"><span>VOCÊ</span><span class="pixel-route" aria-hidden="true">■■■■♥■■■■</span><span>EU</span><small>longe no mapa, juntinhos no coração</small></p>
         <div class="wish-grid">
           <button class="wish" aria-expanded="false"><span class="icon">🕯️</span><strong>O que eu queria te dar</strong><span class="wish-text">Uma noite tranquila, seu sorriso por perto e o abraço que está guardado pra quando a distância acabar.</span></button>
           <button class="wish" aria-expanded="false"><span class="icon">🎄</span><strong>O que eu queria viver</strong><span class="wish-text">As coisas simples: enfeitar a casa, rir de qualquer bobagem e dividir uma sobremesa depois da ceia.</span></button>
