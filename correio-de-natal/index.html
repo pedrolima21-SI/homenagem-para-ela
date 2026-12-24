@@ -222,17 +222,54 @@
       .letter-copy { font-size:10px; }
       .distance-caption,.map-labels { font-size:5.5px; }
     }
+    .route-star { position:absolute; width:4px; height:4px; background:#a9c6bd; opacity:.2; box-shadow:4px 0 #a9c6bd,0 4px #a9c6bd,4px 4px #a9c6bd; transition:opacity .12s steps(2,end),filter .12s steps(2,end); }
+    .route-star.lit { opacity:1; background:#ffd86b; box-shadow:4px 0 #ffd86b,0 4px #ffd86b,4px 4px #ffd86b; filter:drop-shadow(0 0 7px #ffd86b); }
+    .avatar { position:absolute; z-index:2; bottom:0; width:24px; height:36px; image-rendering:pixelated; }
+    .avatar-pedro { left:0; }
+    .avatar-xayanne { right:0; }
+    .sound-toggle,.secret-star,.photo-close {
+      border:2px solid #ffd86b; border-radius:0; background:#243346; color:#fff1c7;
+      box-shadow:3px 3px 0 #0b121d; font-family:"Press Start 2P","Courier New",monospace;
+      cursor:pointer; image-rendering:pixelated;
+    }
+    .sound-toggle { min-width:116px; min-height:42px; padding:6px; font-size:6px; line-height:1.7; }
+    .sound-toggle[aria-pressed="true"] { border-color:#c34f59; background:#347a58; color:#fff1c7; }
+    .secret-star { display:block; width:42px; height:42px; margin:12px auto 0; padding:0; color:#ffd86b; font-size:17px; animation:secretTwinkle 1.2s steps(2,end) infinite; }
+    @keyframes secretTwinkle { 50% { color:#fff1c7; transform:translateY(-2px); } }
+    .secret-note { max-width:430px; margin:10px auto 0; padding:12px; border:3px solid #ffd86b; background:#243346; color:#fff1c7; box-shadow:4px 4px 0 #b44355; font:8px/2 "Press Start 2P","Courier New",monospace; }
+    .secret-note.revealed { animation:surprisePop .45s steps(4,end) both; }
+    .photo-trigger { display:block; width:100%; padding:0; border:0; background:transparent; cursor:zoom-in; }
+    .photo-trigger:focus-visible,.secret-star:focus-visible,.sound-toggle:focus-visible,.photo-close:focus-visible { outline:3px solid #fff1c7; outline-offset:4px; }
+    .photo-dialog { position:relative; width:min(94vw,1000px); max-width:none; max-height:94vh; padding:12px; border:5px solid #ffd86b; border-radius:0; background:#243346; color:#fff1c7; box-shadow:8px 8px 0 #b44355; }
+    .photo-dialog::backdrop { background:#07111ddd; }
+    .photo-dialog img { display:block; width:auto; max-width:100%; max-height:calc(94vh - 76px); margin:10px auto 0; border:4px solid #f5e7b9; image-rendering:pixelated; }
+    .photo-close { display:block; min-width:48px; min-height:44px; margin-left:auto; padding:8px 12px; font-size:8px; }
+    .firework-pixel { position:fixed; z-index:8; width:6px; height:6px; left:var(--fx); top:var(--fy); background:var(--color); pointer-events:none; image-rendering:pixelated; animation:fireworkBurst .95s steps(9,end) forwards; }
+    @keyframes fireworkBurst { from { opacity:1; transform:translate(0,0) scale(1); } to { opacity:0; transform:translate(var(--dx),var(--dy)) scale(.7); } }
+    .firework-ring { position:fixed; z-index:7; width:8px; height:8px; left:var(--fx); top:var(--fy); border:4px solid #ffd86b; pointer-events:none; animation:ringPop .7s steps(6,end) forwards; }
+    @keyframes ringPop { to { opacity:0; transform:translate(-50%,-50%) scale(8); } }
+    @media(max-width:520px) {
+      .masthead { flex-wrap:wrap; }
+      .masthead>span:first-child { flex:1; }
+      .masthead>span:last-child { flex-basis:100%; }
+      .sound-toggle { min-height:44px; }
+      .secret-note { font-size:7px; }
+      .photo-dialog { padding:8px; }
+    }
+    @media(prefers-reduced-motion:reduce) { .secret-star { animation:none; } .route-star { transition:none; } }
   </style>
 </head>
 <body>
-  <div class="stars" aria-hidden="true"></div>
+  <div class="stars" id="stars" aria-hidden="true"></div>
   <div class="snow" id="snow" aria-hidden="true"></div>
   <main class="page">
-    <header class="masthead"><span>Correio do Polo Norte</span><span>Uma entrega<br>para o meu amor</span></header>
+    <header class="masthead"><span>Correio do Polo Norte</span><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false">Som: desligado</button><span>Uma entrega<br>para o meu amor</span></header>
     <section class="intro" id="intro">
       <div class="eyebrow">Natal · apesar da distância</div>
       <h1>Uma carta que<br>encontrou você</h1>
       <p>Tem presentes que não cabem numa caixa. Este aqui vai em palavras, embrulhado com todo o carinho que eu queria te entregar pessoalmente.</p>
+      <button class="secret-star" id="secretStar" type="button" aria-expanded="false" aria-controls="secretNote" aria-label="Revelar mensagem escondida na estrela">★</button>
+      <p class="secret-note" id="secretNote" hidden>Xayanne, mesmo a 510 km, meu pensamento sempre encontra você. Com amor, Pedro. ♥</p>
     </section>
     <nav class="journey-progress" aria-label="Etapas da surpresa">
       <ol class="journey-steps">
@@ -242,11 +279,19 @@
       </ol>
     </nav>
     <section class="scene" aria-label="Carta de Natal interativa">
-      <section class="distance-card" id="distanceCard" aria-label="Distância aproximada entre Belo Jardim, Pernambuco, e Belém do Piauí, Piauí: 510 quilômetros em linha reta.">
-        <p class="distance-top">Belo Jardim · PE <span aria-hidden="true">→</span> Belém do Piauí · PI</p>
+      <section class="distance-card" id="distanceCard" aria-label="Distância aproximada entre Pedro, em Belo Jardim, Pernambuco, e Xayanne, em Belém do Piauí, Piauí: 510 quilômetros em linha reta.">
+        <p class="distance-top">Pedro <span aria-hidden="true">→</span> Xayanne</p>
         <strong class="distance-km">≈ 510 km</strong>
-        <div class="pixel-map" aria-hidden="true"><span class="map-city"></span><span class="map-heart">♥</span><span class="map-city end"></span></div>
-        <div class="map-labels" aria-hidden="true"><span>Belo Jardim · PE</span><span>Belém do Piauí · PI</span></div>
+        <div class="pixel-map" aria-hidden="true">
+          <svg class="avatar avatar-pedro" viewBox="0 0 16 24" shape-rendering="crispEdges">
+            <rect x="4" y="1" width="8" height="3" fill="#30241f"/><rect x="2" y="4" width="12" height="3" fill="#30241f"/><rect x="4" y="7" width="8" height="6" fill="#d89566"/><rect x="3" y="7" width="2" height="3" fill="#30241f"/><rect x="11" y="7" width="2" height="3" fill="#30241f"/><rect x="5" y="9" width="2" height="1" fill="#20252d"/><rect x="9" y="9" width="2" height="1" fill="#20252d"/><rect x="6" y="12" width="4" height="1" fill="#7d3c38"/><rect x="3" y="14" width="10" height="6" fill="#586679"/><rect x="1" y="15" width="2" height="4" fill="#d89566"/><rect x="13" y="15" width="2" height="4" fill="#d89566"/><rect x="4" y="20" width="3" height="4" fill="#273245"/><rect x="9" y="20" width="3" height="4" fill="#273245"/>
+          </svg>
+          <span class="map-heart">♥</span>
+          <svg class="avatar avatar-xayanne" viewBox="0 0 16 24" shape-rendering="crispEdges">
+            <rect x="4" y="1" width="8" height="2" fill="#17151a"/><rect x="2" y="3" width="12" height="4" fill="#17151a"/><rect x="1" y="6" width="3" height="8" fill="#17151a"/><rect x="12" y="6" width="3" height="9" fill="#17151a"/><rect x="4" y="6" width="8" height="7" fill="#d99a70"/><rect x="5" y="8" width="2" height="1" fill="#241b1b"/><rect x="9" y="8" width="2" height="1" fill="#241b1b"/><rect x="6" y="11" width="4" height="1" fill="#9b4c50"/><rect x="3" y="14" width="10" height="6" fill="#dba845"/><rect x="1" y="15" width="2" height="4" fill="#d99a70"/><rect x="13" y="15" width="2" height="4" fill="#d99a70"/><rect x="4" y="20" width="3" height="4" fill="#674239"/><rect x="9" y="20" width="3" height="4" fill="#674239"/>
+          </svg>
+        </div>
+        <div class="map-labels" aria-hidden="true"><span>Pedro · Belo Jardim/PE</span><span>Xayanne · Belém do Piauí/PI</span></div>
         <p class="distance-caption" id="distanceCaption">em linha reta · preparando a entrega do abraço</p>
       </section>
       <div class="envelope-wrap" id="envelopeWrap">
@@ -260,7 +305,9 @@
         <div class="letter-top"><span>24 de dezembro</span><span>Com carinho, sempre</span></div>
         <h2>Meu amor,</h2>
         <figure class="couple-memory">
-          <img src="assets/nosso-natal-pixel.png" alt="Retrato pixel art do casal sorrindo junto com um buquê de girassóis">
+          <button class="photo-trigger" id="photoTrigger" type="button" aria-label="Ampliar a foto pixel art de Pedro e Xayanne">
+            <img src="assets/nosso-natal-pixel.png" alt="Retrato pixel art do casal sorrindo junto com um buquê de girassóis">
+          </button>
           <figcaption>Meu lugar favorito é ao seu lado</figcaption>
         </figure>
         <div class="letter-copy" id="letterCopy"></div>
@@ -278,6 +325,10 @@
         <div class="final" id="final"><p>Mesmo longe, você é meu lugar favorito. Feliz Natal, meu amor.</p><button class="kiss" id="kiss" aria-controls="last-surprise" aria-expanded="false">Abrir a última surpresa</button><p class="last-surprise" id="last-surprise" hidden>Até o próximo abraço, fica com este beijo e com a certeza de que estou pensando em você. ♥</p></div>
       </section>
     </section>
+    <dialog class="photo-dialog" id="photoDialog" aria-label="Foto pixel art ampliada de Pedro e Xayanne">
+      <button class="photo-close" id="photoClose" type="button" aria-label="Fechar foto ampliada">Fechar ×</button>
+      <img src="assets/nosso-natal-pixel.png" alt="Retrato pixel art ampliado do casal sorrindo junto com um buquê de girassóis">
+    </dialog>
     <footer class="footer">Feito à mão · enviado com amor</footer>
   </main>
   <script>
@@ -291,6 +342,18 @@
       flake.style.fontSize = `${8 + Math.random() * 11}px`;
       snow.append(flake);
     }
+    const starField = document.querySelector('#stars');
+    const routeStarPositions = [
+      [12, 16], [24, 28], [37, 12], [48, 24], [61, 15], [73, 31], [87, 18]
+    ];
+    const routeStars = routeStarPositions.map(([left, top]) => {
+      const star = document.createElement('span');
+      star.className = 'route-star';
+      star.style.left = `${left}%`;
+      star.style.top = `${top}%`;
+      starField.append(star);
+      return star;
+    });
 
     const lines = [
       'Queria muito estar aí hoje, pertinho de você, dividindo a ceia e roubando um abraço demorado.',
@@ -307,7 +370,19 @@
     const envelopeLabel = document.querySelector('#openLabel');
     const progressSteps = [...document.querySelectorAll('.journey-step')];
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const clickSfx = new Audio('assets/audio/pixel-click.wav');
+    const fireworksSfx = new Audio('assets/audio/pixel-fireworks.wav');
+    clickSfx.volume = .22;
+    fireworksSfx.volume = .25;
+    let soundEnabled = false;
     let opened = false;
+
+    function playSfx(sound) {
+      if (!soundEnabled) return;
+      sound.pause();
+      sound.currentTime = 0;
+      sound.play().catch(() => {});
+    }
 
     function setStage(stage, finished = false) {
       progressSteps.forEach((item, index) => {
@@ -319,6 +394,7 @@
     }
 
     function finishDelivery() {
+      routeStars.forEach(star => star.classList.add('lit'));
       distanceCard.classList.add('delivered');
       document.querySelector('#distanceCaption').textContent = 'entrega concluída · agora abra sua carta';
       envelope.disabled = false;
@@ -326,11 +402,53 @@
     }
 
     if (reduceMotion) finishDelivery();
-    else window.setTimeout(finishDelivery, 2400);
+    else {
+      const journeyStart = performance.now();
+      const journeyDuration = 2400;
+      const lightTheSky = now => {
+        const progress = Math.min((now - journeyStart) / journeyDuration, 1);
+        routeStars.forEach((star, index) => {
+          if (progress >= (index + 1) / routeStars.length) star.classList.add('lit');
+        });
+        if (progress < 1) requestAnimationFrame(lightTheSky);
+        else finishDelivery();
+      };
+      requestAnimationFrame(lightTheSky);
+    }
+
+    const soundToggle = document.querySelector('#soundToggle');
+    soundToggle.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      soundToggle.setAttribute('aria-pressed', String(soundEnabled));
+      soundToggle.textContent = soundEnabled ? 'Som: ligado' : 'Som: desligado';
+      if (soundEnabled) playSfx(clickSfx);
+      else [clickSfx, fireworksSfx].forEach(sound => { sound.pause(); sound.currentTime = 0; });
+    });
+
+    const secretStar = document.querySelector('#secretStar');
+    secretStar.addEventListener('click', () => {
+      const note = document.querySelector('#secretNote');
+      note.hidden = false;
+      note.classList.add('revealed');
+      secretStar.setAttribute('aria-expanded', 'true');
+      secretStar.disabled = true;
+      playSfx(clickSfx);
+    });
+
+    const photoDialog = document.querySelector('#photoDialog');
+    document.querySelector('#photoTrigger').addEventListener('click', () => {
+      photoDialog.showModal();
+      playSfx(clickSfx);
+    });
+    document.querySelector('#photoClose').addEventListener('click', () => photoDialog.close());
+    photoDialog.addEventListener('click', event => {
+      if (event.target === photoDialog) photoDialog.close();
+    });
 
     envelope.addEventListener('click', () => {
       if (opened) return;
       opened = true;
+      playSfx(clickSfx);
       envelope.classList.add('open');
       envelopeLabel.textContent = 'Uma mensagem chegou';
       window.setTimeout(() => {
@@ -349,6 +467,7 @@
     });
 
     continueButton.addEventListener('click', () => {
+      playSfx(clickSfx);
       letter.hidden = true;
       setStage(2);
       wishes.classList.add('visible');
@@ -356,6 +475,7 @@
     });
     const cards = [...document.querySelectorAll('.wish')];
     cards.forEach(card => card.addEventListener('click', () => {
+      playSfx(clickSfx);
       const expanded = card.getAttribute('aria-expanded') === 'true';
       card.setAttribute('aria-expanded', String(!expanded));
       if (!expanded && cards.every(item => item === card || item.getAttribute('aria-expanded') === 'true')) {
@@ -364,6 +484,7 @@
       }
     }));
     document.querySelector('#kiss').addEventListener('click', event => {
+      playSfx(fireworksSfx);
       const button = event.currentTarget;
       const surprise = document.querySelector('#last-surprise');
       surprise.hidden = false;
@@ -384,7 +505,39 @@
         document.body.append(particle);
         window.setTimeout(() => particle.remove(), 1500);
       });
+      launchFireworks();
     });
+
+    function launchFireworks() {
+      const colors = ['#ffd86b', '#f27661', '#88d6a4', '#89c8ee', '#fff1c7'];
+      const base = document.querySelector('#last-surprise').getBoundingClientRect();
+      const centers = [
+        { x: Math.max(24, base.left + base.width * .2), y: Math.max(90, base.top - 20) },
+        { x: Math.min(window.innerWidth - 24, base.left + base.width * .8), y: Math.max(90, base.top + 8) },
+        { x: window.innerWidth / 2, y: Math.max(90, base.top - 58) }
+      ];
+      centers.forEach((center, burstIndex) => {
+        const ring = document.createElement('span');
+        ring.className = 'firework-ring';
+        ring.style.setProperty('--fx', `${center.x}px`);
+        ring.style.setProperty('--fy', `${center.y}px`);
+        document.body.append(ring);
+        window.setTimeout(() => ring.remove(), 850);
+        for (let i = 0; i < 20; i++) {
+          const pixel = document.createElement('span');
+          const angle = (Math.PI * 2 * i) / 20;
+          const distance = 34 + Math.random() * 52;
+          pixel.className = 'firework-pixel';
+          pixel.style.setProperty('--fx', `${center.x}px`);
+          pixel.style.setProperty('--fy', `${center.y}px`);
+          pixel.style.setProperty('--dx', `${Math.cos(angle) * distance}px`);
+          pixel.style.setProperty('--dy', `${Math.sin(angle) * distance}px`);
+          pixel.style.setProperty('--color', colors[(i + burstIndex) % colors.length]);
+          document.body.append(pixel);
+          window.setTimeout(() => pixel.remove(), 1100);
+        }
+      });
+    }
   </script>
 </body>
 </html>
