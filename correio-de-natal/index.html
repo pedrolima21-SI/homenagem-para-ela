@@ -93,8 +93,8 @@
     .footer { margin:42px 0 0; text-align:center; color:#aeb6b5; font:10px Arial,sans-serif; letter-spacing:.16em; text-transform:uppercase; }
     .burst { position:fixed; z-index:5; left:50%; top:50%; pointer-events:none; font-size:20px; animation:burst 1.4s ease-out forwards; }
     @keyframes burst { from {opacity:1;transform:translate(-50%,-50%) scale(.5)} to {opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.35) rotate(20deg)} }
-    @media(max-width:520px) { .page{width:min(100% - 24px,760px);padding-top:24px}.intro{padding-top:48px}.scene{min-height:290px}.wish-grid{grid-template-columns:1fr}.wish{min-height:unset;padding:13px 15px;text-align:left}.wish .icon{display:inline-block;margin:0 10px 0 0}.wish-text{margin-left:38px}.letter-copy{min-height:200px} }
-    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important } }
+    
+    
 
     /* Direção de arte: correio de Natal em pixel art */
     :root {
@@ -205,22 +205,13 @@
     .last-surprise.revealed { animation:surprisePop .55s steps(5,end) both; }
     @keyframes surprisePop { from { opacity:0; transform:scale(.7); } to { opacity:1; transform:scale(1); } }
     .kiss:disabled { opacity:.8; cursor:default; }
-    @media(max-width:520px) { .wish { text-align:left; } .wish strong { font-size:7px; } .wish-text { font-size:6px; } .masthead { font-size:7px; } }
-    @media(prefers-reduced-motion:reduce) { .map-heart,.wish[aria-expanded="true"] .icon::before { animation:none!important; } }
+    
+    
     .letter-copy { font-size:clamp(9px,2.8vw,12px); line-height:2.1; }
     .wish { min-height:64px; }
     .wish-text { font-size:8px; line-height:2.1; }
     .continue,.kiss { min-height:48px; font-family:"Press Start 2P","Courier New",monospace; }
-    @media(max-width:520px) {
-      .journey-step { flex-direction:column; gap:3px; min-height:48px; font-size:7.5px; }
-      .step-number { width:22px; height:22px; }
-      .wish { min-height:72px; padding:14px 12px; }
-      .wish strong { font-size:8.5px; }
-      .wish-text { font-size:8px; }
-      .letter-copy { font-size:10px; }
-      .map-labels { font-size:8px; line-height:2; }
-      .distance-caption { font-size:7.5px; line-height:2; }
-    }
+    
     .route-star { position:absolute; width:4px; height:4px; background:#a9c6bd; opacity:.2; box-shadow:4px 0 #a9c6bd,0 4px #a9c6bd,4px 4px #a9c6bd; transition:opacity .12s steps(2,end),filter .12s steps(2,end); }
     .route-star.lit { opacity:1; background:#ffd86b; box-shadow:4px 0 #ffd86b,0 4px #ffd86b,4px 4px #ffd86b,8px 0 #9b6d36,0 8px #9b6d36; filter:none; }
     .avatar { position:absolute; z-index:2; bottom:0; width:24px; height:36px; image-rendering:pixelated; }
@@ -247,15 +238,8 @@
     @keyframes fireworkBurst { from { opacity:1; transform:translate(0,0) scale(1); } to { opacity:0; transform:translate(var(--dx),var(--dy)) scale(.7); } }
     .firework-ring { position:fixed; z-index:7; width:8px; height:8px; left:var(--fx); top:var(--fy); border:4px solid #ffd86b; pointer-events:none; animation:ringPop .7s steps(6,end) forwards; }
     @keyframes ringPop { to { opacity:0; transform:translate(-50%,-50%) scale(8); } }
-    @media(max-width:520px) {
-      .masthead { flex-wrap:wrap; }
-      .masthead>span:first-child { flex:1; }
-      .masthead>span:last-child { flex-basis:100%; }
-      .sound-toggle { min-height:44px; }
-      .secret-note { font-size:7px; }
-      .photo-dialog { padding:8px; }
-    }
-    @media(prefers-reduced-motion:reduce) { .secret-star { animation:none; } .route-star { transition:none; } }
+    
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important; } .map-heart,.secret-star,.wish[aria-expanded="true"] .icon::before,.route-star { animation:none!important;transition:none!important; } }
     @media(max-width:520px) {
       .page { width:min(100% - 28px,820px); padding-top:20px; }
       .masthead { flex-wrap:wrap; gap:10px; font-size:7px; }
