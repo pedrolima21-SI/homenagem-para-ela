@@ -1,10 +1,10 @@
 # Correio de Natal para ela
 
-Uma experiência romântica de Natal em pixel art: um coração percorre o mapa entre Belo Jardim (PE) e Belém do Piauí (PI), cerca de 510 km em linha reta, antes de liberar o envelope. Um indicador acompanha a carta, os três presentes e a surpresa final. O layout tem texto ampliado e áreas de toque confortáveis em celular.
+Uma experiência romântica de Natal em pixel art: Pedro e Xayanne aparecem como personagens no mapa entre Belo Jardim (PE) e Belém do Piauí (PI), cerca de 510 km em linha reta. O coração percorre a rota e acende estrelas até liberar o envelope. Uma estrela revela mensagem secreta, a foto abre ampliada e o final tem fogos pixelados. Efeitos sonoros 8-bit curtos podem ser ligados ou silenciados pelo controle no cabeçalho. O layout tem texto ampliado e áreas de toque confortáveis em celular.
 
 ## Personalizar
 
-O projeto usa um `index.html` e a imagem `assets/nosso-natal-pixel.png`. Para mudar a mensagem, edite os textos do array `lines` e dos três botões no HTML. O nome pode ser incluído no título ou na saudação da carta.
+O projeto usa um `index.html`, a imagem `assets/nosso-natal-pixel.png` e os efeitos `assets/audio/pixel-click.wav` e `assets/audio/pixel-fireworks.wav`. Para mudar a mensagem, edite os textos do array `lines` e dos três botões no HTML.
 
 ## Abrir localmente
 
