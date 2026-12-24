@@ -1,6 +1,6 @@
 # Correio de Natal para ela
 
-Uma pequena experiência romântica de Natal, sem fotos: ela abre um envelope, acompanha uma carta em três trechos e revela três desejos interativos. No fim, recebe uma explosão de corações e estrelas.
+Uma experiência romântica de Natal em pixel art, sem fotos: ela abre um envelope, acompanha uma carta em três trechos e revela três desejos interativos. No fim, recebe uma explosão de corações e estrelas.
 
 ## Personalizar
 
