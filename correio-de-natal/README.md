@@ -1,6 +1,6 @@
 # Correio de Natal para ela
 
-Uma experiência romântica de Natal em pixel art: ela abre um envelope, encontra uma foto pixelada do casal na carta, acompanha a mensagem em três trechos e revela três desejos com animações diferentes. A última surpresa mostra uma mensagem e uma explosão de corações e estrelas.
+Uma experiência romântica de Natal em pixel art: um pequeno mapa liga Belo Jardim (PE) a Belém do Piauí (PI), com cerca de 510 km em linha reta. Ela abre um envelope, encontra uma foto pixelada do casal na carta, acompanha a mensagem em três trechos e revela três desejos com animações diferentes. A última surpresa mostra uma mensagem e uma explosão de corações e estrelas.
 
 ## Personalizar
 
