@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10121a">
+  <title>Nosso Natal, mesmo de longe</title>
+  <style>
+    :root { color-scheme: dark; font-family: Georgia, 'Times New Roman', serif; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: #10121a; color: #fff2f6; }
+    body { min-height: 100svh; display: flex; justify-content: center; }
+    #app { width: 100%; min-height: 100svh; display: grid; grid-template-rows: auto auto 1fr auto; justify-items: center; }
+    header { width: 100%; padding: max(10px, env(safe-area-inset-top)) 12px 7px; text-align: center; }
+    h1 { margin: 0; font-size: clamp(16px, 4.5vw, 21px); font-weight: 500; letter-spacing: .02em; }
+    header p { margin: 5px auto 0; max-width: 460px; color: #b9aeb7; font: 11px/1.35 system-ui, sans-serif; }
+    #controls { display: flex; justify-content: center; gap: 8px; padding: 4px 10px 8px; font-family: system-ui, sans-serif; }
+    .button { min-height: 34px; padding: 7px 12px; border: 1px solid #74445d; border-radius: 8px; background: #20151e; color: #ffe7f0; font: 600 11px system-ui, sans-serif; cursor: pointer; }
+    .button:active { background: #3b2030; }
+    .button:focus-visible, input:focus-visible { outline: 2px solid #ffd0e3; outline-offset: 2px; }
+    #poster { position: relative; align-self: center; width: min(100vw, calc((100svh - 144px) * 0.5625), 560px); aspect-ratio: 9 / 16; overflow: hidden; background: #030407; box-shadow: 0 10px 50px #0009; }
+    #app.immersive { position: fixed; inset: 0; z-index: 20; width: 100%; height: 100svh; min-height: 100svh; grid-template-rows: 1fr; background: #030407; }
+    #app.immersive header, #app.immersive footer { display: none; }
+    #app.immersive #controls { position: absolute; top: max(8px, env(safe-area-inset-top)); left: 50%; z-index: 2; transform: translateX(-50%); opacity: .72; }
+    #app.immersive #poster { width: min(100vw, 56.25svh); height: auto; max-width: 100vw; aspect-ratio: 9 / 16; box-shadow: none; }
+    #stage { display: block; width: 100%; height: 100%; object-fit: cover; cursor: crosshair; touch-action: none; }
+    #snow { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .48; background-image: radial-gradient(2px 2px at 20px 30px, #fff 98%, transparent), radial-gradient(1.5px 1.5px at 80px 120px, #fff 98%, transparent), radial-gradient(1px 1px at 150px 70px, #fff 98%, transparent); background-size: 180px 220px, 240px 300px, 120px 170px; animation: snowfall 16s linear infinite; }
+    @keyframes snowfall { to { background-position: 30px 660px, -40px 900px, 20px 510px; } }
+    #topline { position: absolute; z-index: 2; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; color: #f4e8c8; font: 8px/1.2 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .08em; text-shadow: 0 1px 5px #000; pointer-events: none; }
+    #caption { position: absolute; z-index: 2; inset: auto 0 0; padding: 28px 12px 12px; background: linear-gradient(transparent, #10121ae8 35%, #10121af2); text-align: center; pointer-events: none; }
+    #caption strong { display: block; color: #fff3f7; font-size: clamp(16px, 4.8vw, 24px); font-style: italic; font-weight: 500; text-shadow: 0 1px 8px #000; }
+    #caption span { display: block; margin-top: 5px; color: #d2c3cd; font: 9px/1.3 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+    footer { width: 100%; padding: 8px 12px max(10px, env(safe-area-inset-bottom)); text-align: center; color: #817681; font: 9px/1.35 system-ui, sans-serif; }
+    #hint { position: absolute; inset: 50% 10px auto; transform: translateY(-50%); text-align: center; color: #f1dce7; font: 12px system-ui, sans-serif; pointer-events: none; }
+    .gift-button { border-color: #8b7542; background: #292318; color: #fff1c7; }
+    #letter-backdrop[hidden] { display: none; }
+    #letter-backdrop { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 18px; background: #080910d9; backdrop-filter: blur(7px); }
+    #letter-card { position: relative; width: min(100%, 420px); max-height: min(82svh, 680px); overflow: auto; padding: 28px 24px 24px; border: 1px solid #bda765; border-radius: 18px; background: linear-gradient(145deg, #18251f, #17141b 62%, #291c24); box-shadow: 0 18px 70px #000b, inset 0 0 36px #d3b96e12; color: #fff8e7; }
+    #letter-card h2 { margin: 0 32px 16px 0; color: #f5df9c; font-size: 24px; font-weight: 500; }
+    #letter-card p { margin: 0 0 14px; font: 15px/1.65 Georgia, serif; }
+    #letter-card .signature { margin: 20px 0 0; color: #f5df9c; font-style: italic; text-align: right; }
+    #close-letter { position: absolute; top: 12px; right: 12px; min-width: 36px; min-height: 36px; border: 1px solid #8b7542; border-radius: 50%; background: #201c18; color: #fff1c7; font-size: 18px; cursor: pointer; }
+    @media (prefers-reduced-motion: reduce) { #snow { animation: none; } }
+    @media (max-height: 620px) { header p, footer { display: none; } #poster { width: min(100vw, calc((100svh - 58px) * 0.5625), 560px); } }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Nosso Natal, mesmo de longe</h1>
+      <p>Toque para revelar a cor. Aproxime com dois dedos no celular ou use a roda do mouse; arraste para explorar.</p>
+    </header>
+    <nav id="controls" aria-label="Controles do retrato">
+      <button class="button gift-button" id="open-letter" type="button">🎁 Abrir meu presente</button>
+      <button class="button" id="fullscreen" type="button">⛶ Tela cheia</button>
+    </nav>
+    <main id="poster">
+      <canvas id="stage" aria-label="Retrato vertical formado por milhares de declarações de amor"></canvas>
+      <div id="snow" aria-hidden="true"></div>
+      <div id="topline"><span>EU TE AMO · NOSSO NATAL</span><span id="count">CARREGANDO</span></div>
+      <div id="hint">Carregando a foto…</div>
+      <div id="caption"><strong>Feliz Natal, meu amor</strong><span>Mesmo longe, meu carinho chega até você</span></div>
+    </main>
+    <footer>Toque em “Abrir meu presente” para ler sua cartinha.</footer>
+  </div>
+  <div id="letter-backdrop" hidden>
+    <section id="letter-card" role="dialog" aria-modal="true" aria-labelledby="letter-title">
+      <button id="close-letter" type="button" aria-label="Fechar a cartinha">×</button>
+      <h2 id="letter-title">Para o meu amor 🎄</h2>
+      <p>Mesmo com a distância entre nós neste Natal, você continua pertinho de mim em cada pensamento.</p>
+      <p>Queria poder te abraçar hoje. Enquanto esse momento não chega, envio daqui todo o meu carinho, a minha saudade e o amor que sinto por você.</p>
+      <p>Que sua noite seja bonita, leve e cheia de paz. Feliz Natal, meu amor. Espero que em breve a gente possa celebrar lado a lado. ❤️</p>
+      <p class="signature">Com todo o meu amor</p>
+    </section>
+  </div>
+  <script>
+    // Adaptação visual do starter Love Letter Portrait: uma tela 9:16, texto denso,
+    // tratamento monocromático e pincel que revela a cor original sob o toque.
+    const WORDS = [
+      'Eu te amo', 'Te amo', 'Amo você', 'Eu amo você', 'Amo-te', 'Te amo muito', 'Eu te amo demais',
+      'I love you', 'Je t’aime', 'Te quiero', 'Ti amo', 'Ich liebe dich', 'Ik hou van jou',
+      'Jag älskar dig', 'Kocham cię', 'Te iubesc', 'Я тебя люблю', 'Σ’αγαπώ', 'Seni seviyorum',
+      'أحبك', 'אני אוהב אותך', 'मैं तुमसे प्यार करता हूँ', 'আমি তোমাকে ভালোবাসি', '我爱你',
+      '愛してる', '사랑해', 'ฉันรักคุณ', 'Anh yêu em', 'Aku cinta kamu', 'Mahal kita', 'Nakupenda',
+      'Jeg elsker dig', 'Jeg elsker deg', 'Rakastan sinua', 'Ég elska þig', 'Miluji tě', 'Ľúbim ťa',
+      'Ljubim te', 'Volim te', 'Волим те', 'Обичам те', 'Я тебе кохаю', 'دوستت دارم',
+      'میں تم سے محبت کرتا ہوں', 'ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ', 'હું તને પ્રેમ કરું છું',
+      'நான் உன்னை காதலிக்கிறேன்', 'నేను నిన్ను ప్రేమిస్తున్నాను', 'ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ',
+      'ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു', 'म तिमीलाई माया गर्छु', 'මම ඔයාට ආදරෙයි', 'မင်းကိုချစ်တယ်',
+      'ខ្ញុំស្រឡាញ់អ្នក', 'ຂ້ອຍຮັກເຈົ້າ', 'Saya cintakan awak', 'Би чамд хайртай',
+      'მე შენ მიყვარხარ', 'Ես քեզ սիրում եմ'
+    ];
+    const W = 1080, H = 1920;
+    const FONT_PX = 11;
+    const LINE = 11;
+    const HOVER = 170;
+    const INTRO_DURATION_MS = 7600;
+    const REVEAL_START_MS = 9000;
+    const REVEAL_DURATION_MS = 5000;
+    const REVEAL_MAX_OPACITY = 0.70;
+    const TITLE_FADE_DURATION_MS = 3200;
+    const ZOOM_SWAY_PERIOD_MS = 6500;
+    const FLOAT_PERIOD_MS = 500;
+    const FLOAT_DISTANCE_PX = 1.5;
+    const TOUCH_HOLD_MS = 1400;
+    const HOVER_FADE_MS = 600;
+    const TEXT_TONE_GAMMA = 0.90;
+    const TEXT_TONE_GAIN = 1.20;
+    const GRAY_PHOTO_OPACITY = 0.38;
+    const MAX_ZOOM = 3.5;
+    const DOUBLE_TAP_MS = 360;
+    const DOUBLE_TAP_DISTANCE = 42;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cv = document.getElementById('stage');
+    const ctx = cv.getContext('2d');
+    const src = document.createElement('canvas');
+    const sx = src.getContext('2d', { willReadFrequently: true });
+    const grayPhoto = document.createElement('canvas');
+    const grayCtx = grayPhoto.getContext('2d');
+    const colorPhoto = document.createElement('canvas');
+    const colorCtx = colorPhoto.getContext('2d');
+    const statusEl = document.getElementById('hint');
+    const countEl = document.getElementById('count');
+    let words = [], pixels = null, background = null;
+    let mouse = { x: -999, y: -999 }, resetTimer = 0;
+    let hoverStrength = 0, hoverFadeFrom = 0, hoverFadeStart = null, activePointerType = 'mouse';
+    let userZoom = 1, panX = 0, panY = 0, baseZoom = 1;
+    const activePointers = new Map();
+    let pinchStart = null, dragStart = null, lastTap = null;
+    let introStart = 0, lastFrame = 0;
+    cv.width = W; cv.height = H;
+
+    function findLightBackground(data, width, height) {
+      // Flood-fill near-neutral wall pixels connected to the top or either side.
+      const total = width * height;
+      const mask = new Uint8Array(total);
+      const queue = new Int32Array(total);
+      let head = 0, tail = 0;
+      const isWall = (p) => {
+        const i = p * 4, r = data[i], g = data[i + 1], b = data[i + 2];
+        const hi = Math.max(r, g, b), lo = Math.min(r, g, b);
+        return hi > 145 && hi - lo < 34;
+      };
+      const enqueue = (p) => {
+        if (!mask[p] && isWall(p)) { mask[p] = 1; queue[tail++] = p; }
+      };
+      for (let x = 0; x < width; x++) {
+        enqueue(x);
+        enqueue((height - 1) * width + x);
+      }
+      for (let y = 1; y < height - 1; y++) {
+        enqueue(y * width);
+        enqueue(y * width + width - 1);
+      }
+      while (head < tail) {
+        const p = queue[head++], x = p % width;
+        const up = p - width, down = p + width;
+        if (p >= width && !mask[up] && isWall(up)) { mask[up] = 1; queue[tail++] = up; }
+        if (p < total - width && !mask[down] && isWall(down)) { mask[down] = 1; queue[tail++] = down; }
+        if (x > 0 && !mask[p - 1] && isWall(p - 1)) { mask[p - 1] = 1; queue[tail++] = p - 1; }
+        if (x < width - 1 && !mask[p + 1] && isWall(p + 1)) { mask[p + 1] = 1; queue[tail++] = p + 1; }
+      }
+      return mask;
+    }
+
+    function softenMask(mask, width, height) {
+      // Use a 3×3 coverage estimate only along the silhouette edge. This fades
+      // isolated wall-colored pixels while keeping the curls and face intact.
+      const coverage = new Uint8Array(mask.length);
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+          const p = y * width + x;
+          const isWall = mask[p] === 1;
+          let touchesOther = false, foreground = 0, samples = 0;
+          for (let oy = -1; oy <= 1; oy++) {
+            const py = y + oy;
+            if (py < 0 || py >= height) continue;
+            for (let ox = -1; ox <= 1; ox++) {
+              const px = x + ox;
+              if (px < 0 || px >= width) continue;
+              const neighborIsWall = mask[py * width + px] === 1;
+              if (neighborIsWall !== isWall) touchesOther = true;
+              if (!neighborIsWall) foreground++;
+              samples++;
+            }
+          }
+          coverage[p] = touchesOther ? Math.round(255 * foreground / samples) : (isWall ? 0 : 255);
+        }
+      }
+      return coverage;
+    }
+
+    function layout(img) {
+      // Fixed 760 px crop centered at x=750, then fit it across the 9:16 canvas.
+      const cropW = Math.min(760, img.naturalWidth);
+      const cropX = Math.max(0, Math.min(img.naturalWidth - cropW, 750 - cropW / 2));
+      const cropH = img.naturalHeight;
+      const drawH = W * cropH / cropW;
+      const drawY = (H - drawH) / 2;
+      src.width = W; src.height = H;
+      sx.fillStyle = '#e6e6e6';
+      sx.fillRect(0, 0, W, H);
+      sx.imageSmoothingEnabled = true;
+      sx.imageSmoothingQuality = 'high';
+      sx.drawImage(img, cropX, 0, cropW, cropH, 0, drawY, W, drawH);
+      const imageData = sx.getImageData(0, 0, W, H);
+      pixels = imageData.data;
+      background = findLightBackground(pixels, W, H);
+      const edgeCoverage = softenMask(background, W, H);
+      grayPhoto.width = colorPhoto.width = W;
+      grayPhoto.height = colorPhoto.height = H;
+      const grayData = grayCtx.createImageData(W, H);
+      const colorData = colorCtx.createImageData(W, H);
+      for (let p = 0; p < W * H; p++) {
+        const i = p * 4;
+        const alpha = edgeCoverage[p];
+        if (!alpha) continue;
+        const r = pixels[i], g = pixels[i + 1], b = pixels[i + 2];
+        const gray = Math.round(0.299 * r + 0.587 * g + 0.114 * b);
+        grayData.data[i] = grayData.data[i + 1] = grayData.data[i + 2] = gray;
+        grayData.data[i + 3] = alpha;
+        colorData.data[i] = r; colorData.data[i + 1] = g; colorData.data[i + 2] = b;
+        colorData.data[i + 3] = alpha;
+      }
+      grayCtx.putImageData(grayData, 0, 0);
+      colorCtx.putImageData(colorData, 0, 0);
+      ctx.font = `600 ${FONT_PX}px Georgia, serif`;
+      ctx.textBaseline = 'middle';
+      words = [];
+      for (let y = LINE / 2; y < H; y += LINE) {
+        let x = -Math.random() * 32;
+        while (x < W) {
+          const text = WORDS[Math.floor(Math.random() * WORDS.length)];
+          const width = ctx.measureText(text).width;
+          const cx = Math.min(W - 1, Math.max(0, Math.round(x + width / 2)));
+          const cy = Math.min(H - 1, Math.max(0, Math.round(y)));
+          const pixel = cy * W + cx, i = pixel * 4;
+          const alpha = edgeCoverage[pixel] / 255;
+          const r = alpha < 0.08 ? 6 : pixels[i];
+          const g = alpha < 0.08 ? 7 : pixels[i + 1];
+          const b = alpha < 0.08 ? 10 : pixels[i + 2];
+          const lum = alpha < 0.08 ? 0.015 : (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+          words.push({ text, x, y, width, r, g, b, lum, alpha, seed: Math.random() * 10 });
+          x += width + 2;
+        }
+      }
+      countEl.textContent = `${words.length.toLocaleString('pt-BR')} PALAVRAS`;
+      statusEl.style.display = 'none';
+    }
+
+    function draw(t) {
+      requestAnimationFrame(draw);
+      if (t - lastFrame < 30) return;
+      lastFrame = t;
+      if (words.length) {
+        if (!introStart) introStart = t;
+        ctx.fillStyle = '#030407';
+        ctx.fillRect(0, 0, W, H);
+        ctx.save();
+        const introProgress = reduceMotion ? 1 : Math.min(1, Math.max(0, (t - introStart) / INTRO_DURATION_MS));
+        const easeOut = 1 - Math.pow(1 - introProgress, 3);
+        baseZoom = reduceMotion ? 1 : 2.05 - 1.045 * easeOut + 0.004 * Math.sin(t / ZOOM_SWAY_PERIOD_MS);
+        const zoom = Math.min(MAX_ZOOM, baseZoom * userZoom);
+        clampPan(zoom);
+        const revealProgress = reduceMotion ? 1 : Math.max(0, Math.min(1, (t - introStart - REVEAL_START_MS) / REVEAL_DURATION_MS));
+        const colorReveal = reduceMotion
+          ? REVEAL_MAX_OPACITY
+          : REVEAL_MAX_OPACITY * (revealProgress * revealProgress * (3 - 2 * revealProgress));
+        let hoverAmount = hoverStrength;
+        if (hoverFadeStart !== null) {
+          const fadeProgress = Math.min(1, Math.max(0, (t - hoverFadeStart) / HOVER_FADE_MS));
+          hoverAmount = hoverFadeFrom * (1 - fadeProgress);
+          if (fadeProgress >= 1) {
+            hoverStrength = 0;
+            hoverFadeStart = null;
+            mouse.x = mouse.y = -999;
+            hoverAmount = 0;
+          }
+        }
+        ctx.translate(W / 2 + panX, H / 2 + panY);
+        ctx.scale(zoom, zoom);
+        ctx.translate(-W / 2, -H / 2);
+        ctx.globalAlpha = GRAY_PHOTO_OPACITY;
+        ctx.drawImage(grayPhoto, 0, 0);
+        ctx.globalAlpha = colorReveal;
+        ctx.drawImage(colorPhoto, 0, 0);
+        ctx.globalAlpha = 1;
+        ctx.font = `600 ${FONT_PX}px Georgia, serif`;
+        const pointerX = W / 2 + (mouse.x - W / 2 - panX) / zoom;
+        const pointerY = H / 2 + (mouse.y - H / 2 - panY) / zoom;
+        for (const wd of words) {
+          if (wd.alpha < 0.04) continue;
+          const dx = wd.x + wd.width / 2 - pointerX;
+          const dy = wd.y - pointerY;
+          const near = hoverAmount * Math.exp(-(dx * dx + dy * dy) / (HOVER * HOVER));
+          const grey = Math.round(255 * Math.min(1, Math.pow(wd.lum, TEXT_TONE_GAMMA) * TEXT_TONE_GAIN));
+          const colorAmount = Math.max(near, colorReveal);
+          const r = Math.round(grey + (wd.r - grey) * colorAmount);
+          const g = Math.round(grey + (wd.g - grey) * colorAmount);
+          const b = Math.round(grey + (wd.b - grey) * colorAmount);
+          const lift = reduceMotion ? 0 : near * FLOAT_DISTANCE_PX * Math.sin(t / FLOAT_PERIOD_MS + wd.seed);
+          ctx.globalAlpha = wd.alpha;
+          ctx.fillStyle = `rgb(${r},${g},${b})`;
+          ctx.fillText(wd.text, wd.x, wd.y - lift);
+        }
+        ctx.globalAlpha = 1;
+        ctx.restore();
+        const titleProgress = reduceMotion ? 0 : Math.max(0, 1 - (t - introStart) / TITLE_FADE_DURATION_MS);
+        if (titleProgress > 0) {
+          ctx.save();
+          ctx.globalAlpha = titleProgress * titleProgress;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = 'italic 92px Georgia, serif';
+          ctx.shadowColor = '#ffd5e7';
+          ctx.shadowBlur = 26;
+          ctx.fillStyle = '#fff5fa';
+          ctx.fillText('Eu te amo', W / 2, H * 0.48);
+          ctx.restore();
+        }
+      }
+    }
+
+    function pointFromEvent(e) {
+      const rect = cv.getBoundingClientRect();
+      return {
+        x: (e.clientX - rect.left) * (W / rect.width),
+        y: (e.clientY - rect.top) * (H / rect.height)
+      };
+    }
+    function setPointer(e, point = pointFromEvent(e)) {
+      mouse.x = point.x;
+      mouse.y = point.y;
+      activePointerType = e.pointerType || 'mouse';
+      hoverStrength = 1;
+      hoverFadeStart = null;
+      if (resetTimer) clearTimeout(resetTimer);
+      if (activePointerType === 'touch') {
+        resetTimer = setTimeout(() => {
+          resetTimer = 0;
+          hoverFadeFrom = hoverStrength;
+          hoverFadeStart = performance.now();
+        }, TOUCH_HOLD_MS);
+      }
+    }
+    function clampPan(zoom = Math.min(MAX_ZOOM, baseZoom * userZoom)) {
+      const maxX = Math.max(0, W * (zoom - 1) / 2);
+      const maxY = Math.max(0, H * (zoom - 1) / 2);
+      panX = Math.max(-maxX, Math.min(maxX, panX));
+      panY = Math.max(-maxY, Math.min(maxY, panY));
+      if (userZoom <= 1.001 && baseZoom <= 1.01) panX = panY = 0;
+    }
+    function zoomAt(point, nextZoom) {
+      const oldScale = Math.min(MAX_ZOOM, baseZoom * userZoom);
+      const worldX = W / 2 + (point.x - W / 2 - panX) / oldScale;
+      const worldY = H / 2 + (point.y - H / 2 - panY) / oldScale;
+      userZoom = Math.max(1, Math.min(MAX_ZOOM, nextZoom));
+      const newScale = Math.min(MAX_ZOOM, baseZoom * userZoom);
+      panX = point.x - W / 2 - (worldX - W / 2) * newScale;
+      panY = point.y - H / 2 - (worldY - H / 2) * newScale;
+      if (userZoom <= 1.001) panX = panY = 0;
+      clampPan(newScale);
+    }
+    function distance(a, b) {
+      return Math.hypot(b.x - a.x, b.y - a.y);
+    }
+    function midpoint(a, b) {
+      return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+    }
+    function onPointerDown(e) {
+      const point = pointFromEvent(e);
+      activePointers.set(e.pointerId, point);
+      if (activePointers.size >= 2) {
+        const points = [...activePointers.values()].slice(0, 2);
+        pinchStart = { distance: Math.max(1, distance(points[0], points[1])), zoom: userZoom };
+        dragStart = null;
+        if (resetTimer) clearTimeout(resetTimer);
+        resetTimer = 0;
+        hoverStrength = 0;
+        hoverFadeStart = null;
+        mouse = midpoint(points[0], points[1]);
+        e.preventDefault();
+        return;
+      }
+      if (e.pointerType === 'touch') {
+        const now = performance.now();
+        if (lastTap && now - lastTap.time <= DOUBLE_TAP_MS && distance(lastTap.point, point) <= DOUBLE_TAP_DISTANCE) {
+          zoomAt(point, userZoom > 1.05 ? 1 : 2);
+          lastTap = null;
+          setPointer(e, point);
+          e.preventDefault();
+          return;
+        }
+        lastTap = { time: now, point };
+      }
+      setPointer(e, point);
+      dragStart = userZoom > 1.001 ? { point, panX, panY } : null;
+    }
+    function onPointerMove(e) {
+      const point = pointFromEvent(e);
+      if (activePointers.has(e.pointerId)) activePointers.set(e.pointerId, point);
+      if (activePointers.size >= 2) {
+        const points = [...activePointers.values()].slice(0, 2);
+        if (!pinchStart) pinchStart = { distance: Math.max(1, distance(points[0], points[1])), zoom: userZoom };
+        const ratio = distance(points[0], points[1]) / pinchStart.distance;
+        zoomAt(midpoint(points[0], points[1]), pinchStart.zoom * ratio);
+        e.preventDefault();
+        return;
+      }
+      if (activePointers.has(e.pointerId) && dragStart && userZoom > 1.001) {
+        panX = dragStart.panX + point.x - dragStart.point.x;
+        panY = dragStart.panY + point.y - dragStart.point.y;
+        clampPan();
+      }
+      setPointer(e, point);
+    }
+    function onPointerUp(e) {
+      activePointers.delete(e.pointerId);
+      if (activePointers.size < 2) pinchStart = null;
+      if (activePointers.size === 1 && userZoom > 1.001) {
+        const [id, point] = activePointers.entries().next().value;
+        dragStart = { pointerId: id, point, panX, panY };
+      } else {
+        dragStart = null;
+      }
+    }
+    function beginHoverFade() {
+      if (resetTimer) clearTimeout(resetTimer);
+      resetTimer = 0;
+      if (hoverStrength <= 0 || hoverFadeStart !== null) return;
+      hoverFadeFrom = hoverStrength;
+      hoverFadeStart = performance.now();
+    }
+    cv.addEventListener('pointermove', onPointerMove);
+    cv.addEventListener('pointerdown', onPointerDown);
+    cv.addEventListener('pointerup', onPointerUp);
+    cv.addEventListener('pointercancel', onPointerUp);
+    cv.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const point = pointFromEvent(e);
+      setPointer(e, point);
+      zoomAt(point, userZoom * Math.exp(-e.deltaY * 0.001));
+    }, { passive: false });
+    cv.addEventListener('dblclick', (e) => {
+      const point = pointFromEvent(e);
+      zoomAt(point, userZoom > 1.05 ? 1 : 2);
+    });
+    cv.addEventListener('pointerleave', () => {
+      if (activePointerType === 'touch' || activePointers.size) return;
+      if (resetTimer) clearTimeout(resetTimer);
+      resetTimer = 0;
+      beginHoverFade();
+    });
+    cv.addEventListener('pointercancel', beginHoverFade);
+    document.getElementById('fullscreen').addEventListener('click', () => {
+      const immersive = document.getElementById('app').classList.toggle('immersive');
+      document.getElementById('fullscreen').textContent = immersive ? '× Sair' : '⛶ Tela cheia';
+    });
+    const letterBackdrop = document.getElementById('letter-backdrop');
+    const openLetterButton = document.getElementById('open-letter');
+    const closeLetterButton = document.getElementById('close-letter');
+    openLetterButton.addEventListener('click', () => {
+      letterBackdrop.hidden = false;
+      closeLetterButton.focus();
+    });
+    function closeLetter() {
+      letterBackdrop.hidden = true;
+      openLetterButton.focus();
+    }
+    closeLetterButton.addEventListener('click', closeLetter);
+    letterBackdrop.addEventListener('click', (event) => {
+      if (event.target === letterBackdrop) closeLetter();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !letterBackdrop.hidden) closeLetter();
+    });
+    const portrait = new Image();
+    portrait.onload = () => layout(portrait);
+    portrait.onerror = () => { statusEl.style.display = 'block'; statusEl.textContent = 'Não foi possível carregar a foto do retrato.'; };
+    const photoPath = location.hostname.endsWith('github.io')
+      ? '../assets/foto-pessoa-amada.jpg?v=2'
+      : 'assets/foto-pessoa-amada.jpg?v=2';
+    portrait.src = photoPath;
+    requestAnimationFrame(draw);
+  </script>
+</body>
+</html>
+
